@@ -128,6 +128,22 @@
     const target=fields.email.value?fields.business_name:fields.email;
     target.focus({preventScroll:true});
     document.getElementById('richiesta').scrollIntoView({block:'start',behavior:'instant'});
+    // After anchor navigation, keep the focused input clear of the fixed privacy notice.
+    // Leave the notice and the visitor's preference untouched.
+    requestAnimationFrame(()=>{
+      if(document.activeElement!==target)return;
+      const field=target.getBoundingClientRect();
+      const notice=document.getElementById('cookie-bar')?.getBoundingClientRect();
+      const viewport=window.visualViewport;
+      const top=(viewport?.offsetTop||0)+64;
+      let bottom=(viewport?.offsetTop||0)+(viewport?.height||innerHeight)-16;
+      if(notice&&notice.left<field.right&&notice.right>field.left&&notice.top>top)
+        bottom=Math.min(bottom,notice.top-16);
+      if(field.bottom>bottom||field.top<top){
+        const y=field.top+field.height/2-(top+bottom)/2;
+        window.scrollBy({top:y,behavior:'instant'});
+      }
+    });
   };
   render();menu.close();chooser.showModal();chooser.scrollTop=0;back.focus({preventScroll:true});
  }
