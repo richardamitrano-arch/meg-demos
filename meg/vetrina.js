@@ -159,12 +159,18 @@
       let bottom=(viewport?.offsetTop||0)+(viewport?.height||innerHeight)-16;
       if(notice&&notice.left<field.right&&notice.right>field.left&&notice.top>top)
         bottom=Math.min(bottom,notice.top-16);
-      if(field.bottom>bottom||field.top<top){
-        const y=field.top+field.height/2-(top+bottom)/2;
-        window.scrollBy({top:y,behavior:'instant'});
+      // During a keyboard resize Chromium can briefly restore the original
+      // top offset. Start within the smaller viewport, below the sticky header.
+      const narrow=innerWidth<=800;
+      const room=bottom-top-field.height;
+      if(room<0)return;
+      if(field.bottom>bottom||field.top<top||(narrow&&field.top>top+100)){
+        const inset=narrow?Math.min(54,room/2):room/2;
+        window.scrollBy({top:field.top-top-inset,behavior:'instant'});
       }
     }
     function schedule(){
+      align();
       cancelAnimationFrame(frame);
       frame=requestAnimationFrame(align);
       // A late layout change can follow the last resize, especially in WebKit.
