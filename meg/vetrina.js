@@ -130,11 +130,21 @@
     document.getElementById('richiesta').scrollIntoView({block:'start',behavior:'instant'});
     // After anchor navigation, keep the focused input clear of the fixed privacy notice.
     // Leave the notice and the visitor's preference untouched.
-    requestAnimationFrame(()=>{
-      if(document.activeElement!==target)return;
+    const viewport=window.visualViewport;
+    let active=true,frame=0;
+    function finish(){
+      active=false;
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize',schedule);
+      viewport?.removeEventListener('resize',schedule);
+      target.removeEventListener('blur',finish);
+      for(const event of ['pointerdown','touchstart','wheel','keydown'])
+        window.removeEventListener(event,finish,true);
+    }
+    function align(){
+      if(!active||document.activeElement!==target)return;
       const field=target.getBoundingClientRect();
       const notice=document.getElementById('cookie-bar')?.getBoundingClientRect();
-      const viewport=window.visualViewport;
       const top=(viewport?.offsetTop||0)+64;
       let bottom=(viewport?.offsetTop||0)+(viewport?.height||innerHeight)-16;
       if(notice&&notice.left<field.right&&notice.right>field.left&&notice.top>top)
@@ -143,7 +153,21 @@
         const y=field.top+field.height/2-(top+bottom)/2;
         window.scrollBy({top:y,behavior:'instant'});
       }
-    });
+    }
+    function schedule(){
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(align);
+    }
+    // A mobile keyboard may shrink the visual viewport or the entire embedded view.
+    // Recheck the new layout only during opening and stop at the next user gesture.
+    target.addEventListener('blur',finish);
+    window.addEventListener('resize',schedule);
+    viewport?.addEventListener('resize',schedule);
+    for(const event of ['pointerdown','touchstart','wheel','keydown'])
+      window.addEventListener(event,finish,{capture:true,passive:true});
+    schedule();
+    setTimeout(align,450);
+    setTimeout(()=>{if(active){align();finish()}},1100);
   };
   render();menu.close();chooser.showModal();chooser.scrollTop=0;back.focus({preventScroll:true});
  }
