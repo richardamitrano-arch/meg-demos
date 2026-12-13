@@ -103,3 +103,6 @@ html:has(#meg-provino[open]),html:has(#mestieri[open]){overflow:hidden}
  @keyframes vp-image{from{transform:scale(1.055)}to{transform:none}}
  @keyframes vp-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
+/* A thumbnail and two lines of localized copy must fit inside the same card. */
+.vt-queue .vt-mini{flex:1 1 232px;min-width:0}
+.vt-queue .vt-mini>div:last-child{min-width:0;overflow-wrap:anywhere;hyphens:auto}
