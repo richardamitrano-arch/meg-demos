@@ -2565,11 +2565,11 @@ body.rate-on #impiegati{--idf2-top:88px}
     <input type="hidden" name="form_start_signature" value="">
     <p class="form-nota">I campi con * sono obbligatori.</p>
     <p class="form-nota">Quando inizi a compilare il modulo si carica la verifica anti-spam di Cloudflare (Turnstile).</p>
-    <input type="hidden" name="meg_origin" value="home"><input type="hidden" name="meg_lang" value="it">
+    <input type="hidden" name="meg_variant" value="classica"><input type="hidden" name="meg_origin" value="home"><input type="hidden" name="meg_lang" value="it">
 <div class="fields">
       <div class="field full"><label for="campo-business_name">Nome attività *</label><input id="campo-business_name" name="business_name" autocomplete="organization" placeholder="Es. Anna Estetica" required></div>
       <div class="field"><label for="campo-email">Email *</label><input type="email" id="campo-email" name="email" autocomplete="email" placeholder="nome@example.com" required></div>
-      <div class="field"><label for="campo-phone">Telefono / WhatsApp *</label><input id="campo-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+39 ..." required></div>
+      <div class="field"><label for="campo-phone">Telefono o WhatsApp (facoltativo)</label><input id="campo-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+39 ..."></div>
       <div class="field"><label for="campo-country">Paese *</label><select id="campo-country" name="country" autocomplete="country" aria-describedby="aiuto-country" required data-swiss-hint="Seleziona il Paese (suggerito: Svizzera)"><option value="">Seleziona il Paese</option><option value="IT">Italia — EUR</option><option value="CH">Svizzera — CHF</option></select><small id="aiuto-country" style="color:var(--muted);font-size:12px">Il Paese scelto determina valuta e prezzo della richiesta.</small></div>
       <div class="field"><label for="campo-sector">Settore</label><select id="campo-sector" name="sector"><option value="">Scegli…</option><option>Beauty & Estetica</option><option>Barber & Parrucchieri</option><option>Ristoranti & Bar</option><option>Fitness</option><option>Studi professionali</option><option>Officine & Auto</option><option>Negozi & Boutique</option><option>B&B & Hotel</option><option>Edilizia & Artigiani</option><option>Altro</option></select></div>
       <div class="field full"><label for="campo-package">Pacchetto di interesse</label><select id="campo-package" name="package"><option value="">Scegli…</option><option value="starter">Standard 199€</option><option value="premium_ai">Premium AI 299€</option></select></div>
@@ -3748,6 +3748,7 @@ window.MEG_VETRINA = {
 })();
 </script>
 <dialog id="mestieri" aria-labelledby="meg-titolo"><div class="meg-options"><button class="meg-close" type="button" aria-label="Chiudi">×</button><div class="meg-small">Simulazione gratuita</div><h2 id="meg-titolo">Prova il sito per la tua attività.</h2><p>Scegli un esempio Premium AI. Prova la prenotazione senza inserire dati.</p><div class="meg-index"><a href="/meg/demos/beauty/premium/?prova=1">Beauty & Estetica <span aria-hidden="true">↗</span></a><a href="/meg/demos/barber/premium/?prova=1">Barber & Parrucchieri <span aria-hidden="true">↗</span></a><a href="/meg/demos/restaurant/premium/?prova=1">Ristoranti & Bar <span aria-hidden="true">↗</span></a><a href="/meg/demos/fitness/premium/?prova=1">Fitness <span aria-hidden="true">↗</span></a><a href="/meg/demos/professional/premium/?prova=1">Studi professionali <span aria-hidden="true">↗</span></a><a href="/meg/demos/automotive/premium/?prova=1">Officine & Auto <span aria-hidden="true">↗</span></a><a href="/meg/demos/retail/premium/?prova=1">Negozi & Boutique <span aria-hidden="true">↗</span></a><a href="/meg/demos/hotel/premium/?prova=1">B&B & Hotel <span aria-hidden="true">↗</span></a><a href="/meg/demos/construction/premium/?prova=1">Edilizia & Artigiani <span aria-hidden="true">↗</span></a></div><a class="meg-more" href="#settori">Confronta Standard e Premium AI ›</a></div></dialog>
+<script src="/meg/vetrina.js"></script>
 <script src="/meg/percorso.js"></script>
 </body>
 </html>
