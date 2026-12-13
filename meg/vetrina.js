@@ -131,18 +131,28 @@
     // After anchor navigation, keep the focused input clear of the fixed privacy notice.
     // Leave the notice and the visitor's preference untouched.
     const viewport=window.visualViewport;
-    let active=true,frame=0;
+    let active=true,frame=0,settle=0;
+    const gestures=['pointerdown','touchstart','wheel','keydown'];
+    function onGesture(event){
+      // Entering text can precede keyboard dismissal. Navigation or manual
+      // scrolling must always take precedence over automatic alignment.
+      if(event.type==='keydown' && (event.key.length===1 ||
+          ['Backspace','Delete','Shift','AltGraph','Dead','Process'].includes(event.key)))return;
+      finish();
+    }
     function finish(){
       active=false;
+      clearTimeout(settle);
       cancelAnimationFrame(frame);
       window.removeEventListener('resize',schedule);
       viewport?.removeEventListener('resize',schedule);
       target.removeEventListener('blur',finish);
-      for(const event of ['pointerdown','touchstart','wheel','keydown'])
-        window.removeEventListener(event,finish,true);
+      for(const event of gestures)
+        window.removeEventListener(event,onGesture,true);
     }
     function align(){
-      if(!active||document.activeElement!==target)return;
+      if(!active)return;
+      if(document.activeElement!==target){finish();return}
       const field=target.getBoundingClientRect();
       const notice=document.getElementById('cookie-bar')?.getBoundingClientRect();
       const top=(viewport?.offsetTop||0)+64;
@@ -157,17 +167,20 @@
     function schedule(){
       cancelAnimationFrame(frame);
       frame=requestAnimationFrame(align);
+      // A late layout change can follow the last resize, especially in WebKit.
+      clearTimeout(settle);
+      settle=setTimeout(align,260);
     }
     // A mobile keyboard may shrink the visual viewport or the entire embedded view.
-    // Recheck the new layout only during opening and stop at the next user gesture.
+    // Handle dismissal too, even after typing. Blur or navigation ends the listener.
     target.addEventListener('blur',finish);
     window.addEventListener('resize',schedule);
     viewport?.addEventListener('resize',schedule);
-    for(const event of ['pointerdown','touchstart','wheel','keydown'])
-      window.addEventListener(event,finish,{capture:true,passive:true});
+    for(const event of gestures)
+      window.addEventListener(event,onGesture,{capture:true,passive:true});
     schedule();
     setTimeout(align,450);
-    setTimeout(()=>{if(active){align();finish()}},1100);
+    setTimeout(align,1100);
   };
   render();menu.close();chooser.showModal();chooser.scrollTop=0;back.focus({preventScroll:true});
  }
