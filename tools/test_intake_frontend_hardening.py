@@ -20,10 +20,21 @@ PAGES = [
 ]
 deployment_ready = "--deployment-ready" in sys.argv
 failures = []
+executed = 0
 
 
 for page in PAGES:
     html = page.read_text(encoding="utf-8")
+    if page.parent == ROOT / "meg":
+        executed += 1
+        # The former second Italian form must only redirect to the protected canonical form.
+        if ("<form" in html or 'location.replace(' not in html or
+                '<link rel="canonical" href="https://megwebstudio.com/">' not in html or
+                'new URL("/",location.origin)' not in html):
+            failures.append("Legacy /meg/ alias must use the canonical form")
+        else:
+            print("PASS meg/index.html canonical alias")
+        continue
     checks = {
         "honeypot": 'name="mws_hp_field"' in html and 'name="company_website"' not in html,
         "signed form timer": (
@@ -35,20 +46,25 @@ for page in PAGES:
         "Turnstile widget": 'class="cf-turnstile"' in html and 'data-action="meg_intake"' in html,
         "Turnstile script": "challenges.cloudflare.com/turnstile/v0/api.js" in html,
         "client token gate": 'input[name="cf-turnstile-response"]' in html,
-        "session attribution": (
-            "meg_session_attribution" in html
-            and "utm_campaign" in html
-            and "landing_url" in html
-            and "session_referrer" in html
+        "origin and language": (
+            'name="meg_origin"' in html and 'name="meg_lang"' in html
+            and 'src="/meg/percorso.js"' in html
+        ),
+        "no advertising tracker": all(k not in html for k in (
+            "meg_session_attribution", "attributionNames", "session_referrer", "landing_url")),
+        "first interaction and reset": (
+            "function rinnovaVerifica()" in html and "turnstile.reset" in html
+            and "e.isTrusted" in html and '<script src="https://challenges.cloudflare.com' not in html
         ),
         "truthful success copy": "demo is on its way" not in html and "Demo ist auf dem Weg" not in html,
     }
     if deployment_ready:
         checks["real Turnstile site key"] = "__TURNSTILE_SITE_KEY__" not in html
+    executed += len(checks)
     for label, ok in checks.items():
         print(("PASS" if ok else "FAIL"), page.relative_to(ROOT), label)
         if not ok:
             failures.append(f"{page.relative_to(ROOT)}: {label}")
 
-print(f"\n{sum(1 for _ in PAGES) * (8 if deployment_ready else 7) - len(failures)} passed, {len(failures)} failed")
+print(f"\n{executed - len(failures)} passed, {len(failures)} failed")
 raise SystemExit(1 if failures else 0)

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script>if(location.hash==='#richiesta'){document.documentElement.classList.add('meg-return');window.addEventListener('load',()=>{document.getElementById('richiesta').scrollIntoView({behavior:'instant'});requestAnimationFrame(()=>document.documentElement.classList.remove('meg-return'))},{once:true})}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MEG Web Studio — Die Website, die dein Geschäft verdient</title>
@@ -382,7 +383,7 @@ footer a:hover{color:var(--blue)}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
   "@id": "https://megwebstudio.com/#studio",
   "name": "MEG Web Studio",
   "url": "https://megwebstudio.com/",
@@ -392,7 +393,6 @@ footer a:hover{color:var(--blue)}
   "email": "info@megwebstudio.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Via Cantonale 34a",
     "postalCode": "6928",
     "addressLocality": "Manno",
     "addressRegion": "TI",
@@ -411,19 +411,27 @@ footer a:hover{color:var(--blue)}
   "sameAs": [
     "https://www.instagram.com/meg_web_studio/",
     "https://www.linkedin.com/company/meg-web-studio/"
-  ]
+  ],
+  "legalName": "Richard Amitrano",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "IDI svizzero",
+    "value": "CHE-161.554.535",
+    "url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-161.554.535&lang=it"
+  }
 }
 </script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
 <style class="meg-ritocco-2611">
 /* difetto già online, corretto il 26/11: fra 320 e 359 px le schede delle feste in due colonne erano più larghe
    dello schermo (parole lunghe): una colonna */
 @media(max-width:359px){.wrap-wide .fest{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/meg/percorso.css">
 </head>
 <body>
 <div class="meg-ratebar">💳 Zahle unsere Pakete bequem in Raten — einfach und flexibel. <a href="#rate">Mehr erfahren &rsaquo;</a></div>
-<script>/* Banner "paga a rate": ACCENDERE (true) solo quando le rate sono attive nel checkout Shopify (Scalapay/Klarna/PayPal in 3 rate) */ var MEG_RATE_ENABLED=true; if(MEG_RATE_ENABLED){document.documentElement&&document.body&&document.body.classList.add('rate-on');}</script>
+<script>/* Banner "paga a rate": ACCENDERE (true) solo quando le rate sono attive nel checkout Shopify (Scalapay/Klarna/PayPal in 3 rate) */ var MEG_RATE_ENABLED=false; if(MEG_RATE_ENABLED){document.documentElement&&document.body&&document.body.classList.add('rate-on');}</script>
 
 <nav><div class="wrap-wide nav-in">
   <a class="logo" href="#top">MEG Web Studio</a>
@@ -464,8 +472,9 @@ footer a:hover{color:var(--blue)}
     <a href="https://pay.megwebstudio.com/portale/login" target="_blank" rel="noopener">Kundenbereich</a>
     <span class="nav-lang" style="display:inline-flex;align-items:center;gap:7px"><a href="/" hreflang="it" title="Italiano">IT</a><span style="color:var(--muted);opacity:.5">·</span><a href="/en/" hreflang="en" title="English">EN</a><span style="color:var(--muted);opacity:.5">·</span><a href="/de/" hreflang="de" title="Deutsch" style="font-weight:600;color:var(--blue);opacity:1">DE</a></span>
     <a class="nav-cart" href="#prezzi" title="Warenkorb" aria-label="Warenkorb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="19" cy="20" r="1.4"/><path d="M2 2h3l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L22.5 6H6.2"/></svg></a>
-    <a class="blue" href="#richiesta">Jetzt anfragen</a>
+    <a class="blue" href="#demo" data-mestieri>Demo testen</a>
   </div>
+  <a class="meg-mobile" href="#demo" data-mestieri>Demo testen</a>
   <button class="nav-burger" id="navBurger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mMenu"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="m-menu" id="mMenu">
@@ -479,7 +488,7 @@ footer a:hover{color:var(--blue)}
   <a href="#faq">Support</a>
   <a href="https://pay.megwebstudio.com/portale/login" target="_blank" rel="noopener">Kundenbereich</a>
   <div class="m-lang" style="display:flex;gap:10px;align-items:center;padding:16px 2px 6px"><a href="/" hreflang="it" style="display:inline-flex;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px">IT</a><a href="/en/" hreflang="en" style="display:inline-flex;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px">EN</a><a href="/de/" hreflang="de" style="display:inline-flex;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:var(--blue);border-color:var(--blue);color:#fff">DE</a></div>
-  <a class="m-cta" href="#richiesta">Jetzt anfragen</a>
+  <a class="m-cta" href="#demo" data-mestieri>Demo testen</a>
 </div>
 <script>
 (function(){var b=document.getElementById('navBurger'),m=document.getElementById('mMenu');if(!b||!m)return;
@@ -491,9 +500,9 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
 <header class="hero" id="top"><div class="wrap">
   <p class="eyebrow">MEG Web Studio</p>
   <h1>Die Website, die dein<br>Geschäft <span class="grad">verdient.</span></h1>
-  <p class="sub">Für Barbershops, Kosmetikstudios, Restaurants und Geschäfte im Viertel. Wir erstellen sie für dich — Buchungen und Termin-Chat sind schon drin.</p>
+  <p class="sub">Deine Kunden wählen einen Termin. Du siehst ihn im Kalender. Teste Premium AI für deinen Betrieb.</p>
   <div class="links">
-    <a class="btn" href="#richiesta">Jetzt anfragen</a>
+    <a class="btn" href="#demo" data-mestieri>Demo testen</a>
     <a class="btn btn-line" href="#demo">Live-Demos ansehen</a>
   </div>
   <div class="showcase reveal" id="showcase">
@@ -545,7 +554,7 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
     <div class="cat reveal"><div class="ph" style="background-image:url('/meg/landing-sector-assets/hotel.jpg')"></div><div class="body"><h3>B&amp;B &amp; Hotels</h3><p>Zimmer, Service, Datumsanfrage.</p><div class="acts"><a class="btn btn-line btn-sm" href="/meg/demos/hotel/standard/" target="_blank">Standard</a><a class="btn btn-sm prem" href="/meg/demos/hotel/premium/" target="_blank">Premium AI<span class="chip">chat</span></a></div></div></div>
     <div class="cat reveal"><div class="ph" style="background-image:url('/meg/landing-sector-assets/edilizia.jpg')"></div><div class="body"><h3>Bau &amp; Handwerk</h3><p>Projekte, Vor-Ort-Termin, Angebot.</p><div class="acts"><a class="btn btn-line btn-sm" href="/meg/demos/construction/standard/" target="_blank">Standard</a><a class="btn btn-sm prem" href="/meg/demos/construction/premium/" target="_blank">Premium AI<span class="chip">chat</span></a></div></div></div>
   </div>
-</div></section>
+</div><div class="meg-examples"><a href="https://maps.app.goo.gl/YyCvDQ5XPpENYNBt8" rel="noopener">MEG Web Studio · Google Maps ↗</a></div></section>
 <section id="vetrina"><div class="wrap-wide">
   <div class="sec-title reveal">
     <h2>Heute im Schaufenster.</h2>
@@ -591,10 +600,10 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
   <div class="prices">
     <div class="price reveal"><div class="pname">Standard</div><div class="amt">199€</div><div class="per">einmalig</div>
       <ul><li><span class="ck">✓</span> Professionelle Website, Link inklusive</li><li><span class="ck">✓</span> Struktur und Inhalte für deine Branche</li><li><span class="ck">✓</span> WhatsApp- und E-Mail-Kontakt</li><li><span class="ck">✓</span> Premium-AI-Vorschau für 7 Tage</li></ul>
-      <a class="btn btn-line" href="#richiesta" data-package="starter">Standard anfragen</a><a class="acq" href="#richiesta" data-package="starter">oder jetzt kaufen &rsaquo;</a></div>
+      <a class="btn btn-line" href="#richiesta" data-package="starter">Standard anfragen</a></div>
     <div class="price feat-card reveal"><span class="tag">Empfohlen</span><div class="pname">Premium AI</div><div class="amt">299€</div><div class="per">einmalig · Domain im 1. Jahr inklusive</div>
       <ul><li><span class="ck">✓</span> Erweiterte Website + Business-Domain</li><li><span class="ck">✓</span> Buchungen und Termin-Chat</li><li><span class="ck">✓</span> Automatische Bestätigungen und Erinnerungen</li><li><span class="ck">✓</span> Inhaber-Dashboard</li></ul>
-      <a class="btn" href="#richiesta" data-package="premium_ai">Premium AI anfragen</a><a class="acq" href="#richiesta" data-package="premium_ai">oder jetzt kaufen &rsaquo;</a></div>
+      <a class="btn" href="#richiesta" data-package="premium_ai">Premium AI anfragen</a></div>
   </div>
   <p class="sc-hint" style="margin-top:22px">Die Premium-AI-Domain ist im ersten Jahr inklusive; ab dem zweiten fällt eine kleine jährliche Verlängerungsgebühr an, die wir dir vorher nennen &mdash; keine Überraschungen.</p>
   <div class="trust reveal" style="display:flex;gap:14px 28px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:14.5px;color:var(--muted)">
@@ -625,25 +634,25 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
 </div></section>
 
 <section id="care"><div class="wrap-wide">
-  <div class="sec-title reveal"><h2>Deine Website steht nie still.</h2><p>Mit den Care-Plänen arbeitet sie das ganze Jahr für dich — Änderungen, professionelle Social-Media-Bilder, Promos und saisonale Kampagnen. <b>Erster Monat gratis</b>, jederzeit kündbar.</p></div>
+  <div class="sec-title reveal"><h2>Deine Website steht nie still.</h2><p>Mit den Care-Plänen arbeitet sie das ganze Jahr für dich — Änderungen, professionelle Social-Media-Bilder, Promos und saisonale Kampagnen. <b>Erster Monat gratis, falls an der Kasse angegeben</b>, jederzeit kündbar.</p></div>
   <div class="prices">
-    <div class="price reveal"><div class="pname">Care Start</div><div class="amt">49€</div><div class="per">pro Monat · erster Monat gratis</div>
+    <div class="price reveal"><div class="pname">Care Start</div><div class="amt">49€</div><div class="per">pro Monat · erster Monat gratis, falls an der Kasse angegeben</div>
       <ul>
         <li><span class="ck">✓</span> 2 Änderungswünsche pro Monat</li>
         <li><span class="ck">✓</span> 1 professionelles Social-Media-Bild</li>
         <li><span class="ck">✓</span> Texte, Öffnungszeiten und Kontakte immer aktuell</li>
         <li><span class="ck">✓</span> Antwort innerhalb von 3 Werktagen</li>
       </ul>
-      <a class="btn btn-line" href="#richiesta" data-package="care_basic">Care Start aktivieren</a></div>
-    <div class="price feat-card reveal"><span class="tag">Am beliebtesten</span><div class="pname">Care Growth</div><div class="amt">89€</div><div class="per">pro Monat · erster Monat gratis</div>
+      <a class="btn btn-line" href="#richiesta" data-package="care_basic">Care Start anfragen</a></div>
+    <div class="price feat-card reveal"><span class="tag">Am beliebtesten</span><div class="pname">Care Growth</div><div class="amt">89€</div><div class="per">pro Monat · erster Monat gratis, falls an der Kasse angegeben</div>
       <ul>
         <li><span class="ck">✓</span> 4 Änderungswünsche pro Monat</li>
         <li><span class="ck">✓</span> 4 professionelle Social-Media-Bilder</li>
         <li><span class="ck">✓</span> Monats-Promo + saisonale Kampagnen</li>
         <li><span class="ck">✓</span> Antwort innerhalb von 2 Werktagen</li>
       </ul>
-      <a class="btn" href="#richiesta" data-package="care_plus">Care Growth aktivieren</a></div>
-    <div class="price reveal"><div class="pname">Care Pro</div><div class="amt">149€</div><div class="per">pro Monat · erster Monat gratis</div>
+      <a class="btn" href="#richiesta" data-package="care_plus">Care Growth anfragen</a></div>
+    <div class="price reveal"><div class="pname">Care Pro</div><div class="amt">149€</div><div class="per">pro Monat · erster Monat gratis, falls an der Kasse angegeben</div>
       <ul>
         <li><span class="ck">✓</span> <b>WhatsApp-Automatisierung</b> &mdash; der Bot antwortet und bucht direkt über dein WhatsApp</li>
         <li><span class="ck">✓</span> 8 Änderungswünsche pro Monat</li>
@@ -652,7 +661,7 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
         <li><span class="ck">✓</span> Höchste Priorität + Monatsreport</li>
         <li><span class="ck">✓</span> Antwort innerhalb von 1 Werktag</li>
       </ul>
-      <a class="btn btn-line" href="#richiesta" data-package="care_pro">Care Pro aktivieren</a></div>
+      <a class="btn btn-line" href="#richiesta" data-package="care_pro">Care Pro anfragen</a></div>
   </div>
   <p class="sc-hint" style="margin-top:28px">Die Care-Pläne pflegen Website und Marketing Monat für Monat. Die WhatsApp-Automatisierung (Care Pro) setzt eine Premium-AI-Website mit Buchungen voraus. Kündigung jederzeit beantragen · unser Team bestätigt den Stopp der Abrechnung.</p>
 </div></section>
@@ -800,17 +809,17 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
 <section id="invita"><div class="wrap-wide">
   <div class="sec-title reveal"><h2>Bring einen Freund.<br>Ein Care-Bonus für euch beide.</h2><p>Der erste Care-Monat ist gemäß den Checkout-Bedingungen kostenlos. Kauft ein Unternehmen mit deinem <b>Freundescode</b> eine Website, erhaltet ihr beide eine Care-Gutschrift für einen Monat. Unser Team bestätigt die Anrechnung vor der Verlängerung separat.</p></div>
   <div class="promo">
-    <div class="promo-c reveal"><span class="pe">🎁</span><h3>Erster Monat gratis</h3><p>Jeder Care-Plan bietet den ersten Monat kostenlos gemäß den Shopify-Checkout-Bedingungen. Ab dem Folgemonat gilt der gewählte monatliche Tarif.</p></div>
+    <div class="promo-c reveal"><span class="pe">🎁</span><h3>Erster Monat gratis, falls an der Kasse angegeben</h3><p>Die Aktion gilt nur, wenn sie an der Kasse bestätigt wird. Ab dem Folgemonat gilt der gewählte monatliche Tarif.</p></div>
     <div class="promo-c reveal"><span class="pe">🤝</span><h3>Bring einen Freund</h3><p>Du erhältst deinen Kundencode. Kauft ein Freund damit eine Website, wird für euch beide ein Care-Bonus erfasst. Der Abonnementbetrag ändert sich erst nach unserer Bestätigung.</p></div>
     <div class="promo-c reveal"><span class="pe">🏷️</span><h3>Hast du schon einen Code?</h3><p>Trag ihn unten im Formular ein: Wir erfassen deinen Code und bestätigen den geltenden Vorteil vor der Zahlung.</p></div>
   </div>
-  <div class="coupon reveal"><span class="cl">Aktive Promo</span><code>PROMO DEL MESE</code><a class="btn btn-line btn-sm" href="#richiesta">Im Formular einlösen →</a></div>
+  <div class="coupon reveal"><span class="cl">Falls an der Kasse verfügbar</span><code>PROMO DEL MESE</code><a class="btn btn-line btn-sm" href="#richiesta">Im Formular einlösen →</a></div>
 </div></section>
 
 
 <section id="faq" class="alt"><div class="wrap">
   <div class="sec-title reveal"><span class="kicker">FAQ</span><h2>Häufige Fragen.</h2><p>Alles klar, ohne Überraschungen.</p></div>
-  <div class="faq reveal"><details><summary>Was ist in der Standard-Website enthalten?</summary><p>Eine professionelle Website, fertig und online auf einem Link, mit Inhalten für deine Branche, WhatsApp- und E-Mail-Kontakt und 7 Tagen Premium-AI-Vorschau. Einmalige Zahlung, keine versteckten Kosten.</p></details><details><summary>Was bietet Premium AI zusätzlich?</summary><p>Die Business-Domain im ersten Jahr inklusive, den Termin-Chat mit automatischen Bestätigungen und Erinnerungen, ein hochwertigeres Erlebnis und das Inhaber-Dashboard.</p></details><details><summary>Ist die Domain inklusive?</summary><p>Ja: Bei Premium AI ist die Domain im ersten Jahr inklusive. Bei Standard ist die Website auf einem eigenen Link online — und du kannst jederzeit upgraden.</p></details><details><summary>Wie funktioniert Care?</summary><p>Das optionale Abo, das deine Website lebendig hält: Änderungen, professionelle Social-Media-Bilder und saisonale Kampagnen, jeden Monat. Ab 49€/Monat, erster Monat gratis, jederzeit kündbar.</p></details><details><summary>Kann ich jederzeit kündigen?</summary><p>Ja. Du kannst die Kündigung jederzeit im Kundenbereich ohne zusätzliche Gebühren beantragen. Sobald die Verlängerung bei Shopify gestoppt ist, erhältst du eine separate Bestätigung. Der Service bleibt bis zum Ende des bezahlten Zeitraums verfügbar.</p></details><details><summary>Wie schnell ist die Website fertig?</summary><p>Wir erstellen die Demo nach Eingang deiner Angaben und Materialien. Nach erfolgreicher Prüfung erhältst du den Link. Die endgültige Website wird nach deiner Freigabe der Inhalte fertiggestellt.</p></details><details><summary>Muss ich ein Programm bedienen können?</summary><p>Nein: Das übernehmen wir. Mit Care wünschst du dir die Änderungen und wir setzen sie um — ganz ohne Editor.</p></details></div>
+  <div class="faq reveal"><details><summary>Was ist in der Standard-Website enthalten?</summary><p>Eine professionelle Website, fertig und online auf einem Link, mit Inhalten für deine Branche, WhatsApp- und E-Mail-Kontakt und 7 Tagen Premium-AI-Vorschau. Einmalige Zahlung, keine versteckten Kosten.</p></details><details><summary>Was bietet Premium AI zusätzlich?</summary><p>Die Business-Domain im ersten Jahr inklusive, den Termin-Chat mit automatischen Bestätigungen und Erinnerungen, ein hochwertigeres Erlebnis und das Inhaber-Dashboard.</p></details><details><summary>Ist die Domain inklusive?</summary><p>Ja: Bei Premium AI ist die Domain im ersten Jahr inklusive. Bei Standard ist die Website auf einem eigenen Link online — und du kannst jederzeit upgraden.</p></details><details><summary>Wie funktioniert Care?</summary><p>Das optionale Abo, das deine Website lebendig hält: Änderungen, professionelle Social-Media-Bilder und saisonale Kampagnen, jeden Monat. Ab 49€/Monat, erster Monat gratis, falls an der Kasse angegeben, jederzeit kündbar.</p></details><details><summary>Kann ich jederzeit kündigen?</summary><p>Ja. Du kannst die Kündigung jederzeit im Kundenbereich ohne zusätzliche Gebühren beantragen. Sobald die Verlängerung bei Shopify gestoppt ist, erhältst du eine separate Bestätigung. Der Service bleibt bis zum Ende des bezahlten Zeitraums verfügbar.</p></details><details><summary>Wie schnell ist die Website fertig?</summary><p>Wir erstellen die Demo nach Eingang deiner Angaben und Materialien. Nach erfolgreicher Prüfung erhältst du den Link. Die endgültige Website wird nach deiner Freigabe der Inhalte fertiggestellt.</p></details><details><summary>Muss ich ein Programm bedienen können?</summary><p>Nein: Das übernehmen wir. Mit Care wünschst du dir die Änderungen und wir setzen sie um — ganz ohne Editor.</p></details></div>
 </div></section>
 <section id="richiesta" class="alt"><div class="wrap">
   <div class="sec-title reveal"><h2>Fordere deine Demo an.</h2><p>Hinterlass uns ein paar Angaben: Wir bereiten die Vorschau der Website für dein Geschäft vor. Unverbindlich.</p></div>
@@ -818,22 +827,26 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
     <input class="honeypot" type="text" name="mws_hp_field" id="mws_hp_field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" value="" aria-hidden="true">
     <input type="hidden" name="form_started_at" value="">
     <input type="hidden" name="form_start_signature" value="">
-    <div class="fields">
-      <div class="field full"><label>Name des Geschäfts</label><input name="business_name" placeholder="z. B. Kosmetikstudio Anna" required></div>
-      <div class="field"><label>E-Mail</label><input type="email" name="email" placeholder="name@email.de" required></div>
-      <div class="field"><label>Telefon / WhatsApp</label><input name="phone" placeholder="+49 / +41 ..." required></div>
-      <div class="field"><label>Land *</label><select name="country" required data-swiss-hint="Land auswählen (Vorschlag: Schweiz)"><option value="">Land auswählen</option><option value="IT">Italien — EUR</option><option value="CH">Schweiz — CHF</option></select><small style="color:var(--muted);font-size:12px">Das gewählte Land bestimmt Währung und Preis deiner Anfrage.</small></div>
-      <div class="field"><label>Stadt</label><input name="city" placeholder="Deine Stadt"></div>
-      <div class="field"><label>Branche</label><select name="sector"><option value="">Bitte wählen…</option><option value="Beauty & Estetica">Beauty &amp; Kosmetik</option><option value="Barber & Parrucchieri">Barber &amp; Friseure</option><option value="Ristoranti & Bar">Restaurants &amp; Bars</option><option value="Fitness">Fitness</option><option value="Studi professionali">Kanzleien &amp; Praxen</option><option value="Officine & Auto">Werkstätten &amp; Auto</option><option value="Negozi & Boutique">Läden &amp; Boutiquen</option><option value="B&B & Hotel">B&amp;B &amp; Hotels</option><option value="Edilizia & Artigiani">Bau &amp; Handwerk</option><option value="Altro">Sonstiges</option></select></div>
-      <div class="field full"><label>Gewünschtes Paket</label><select name="package"><option value="">Bitte wählen…</option><option value="starter">Standard 199€</option><option value="premium_ai">Premium AI 299€</option></select></div>
-      <div class="field full"><label>Care-Abo (optional · erster Monat gratis)</label><select name="monthly_plan"><option value="none">Vorerst kein Care-Abo</option><option value="care_basic">Care Start 49€/Monat</option><option value="care_plus">Care Growth 89€/Monat</option><option value="care_pro">Care Pro 149€/Monat</option></select></div>
-      <div class="field full"><label>Lade dein Logo hoch (optional)</label><input type="file" name="logo_file" accept="image/png,image/jpeg,image/webp"><small style="color:var(--muted);font-size:12px">PNG, JPG oder WebP — wir verwenden es auf deiner Website.</small></div>
-      <div class="field full"><label>Fotos deines Betriebs (optional, bis zu 6)</label><input type="file" name="photo_files" multiple accept="image/jpeg,image/png,image/webp"><small style="color:var(--muted);font-size:12px">JPG, PNG oder WebP — wir verwenden sie in deiner Demo.</small></div>
-      <div class="field"><label>Promo-Code (optional)</label><input name="promo_code" placeholder="z. B. PROMO DEL MESE"></div>
-      <div class="field"><label>Freundescode (optional)</label><input name="referral_code" placeholder="Code der Person, die dich eingeladen hat"></div>
-      <div class="field"><label>MWST-/UID-Nummer (optional, für die Rechnung)</label><input name="partita_iva" maxlength="24" autocomplete="off" placeholder="IT01234567890 oder CHE-123.456.789"></div>
-      <div class="field full"><label>Anmerkungen (optional)</label><textarea name="notes" placeholder="Erzähl uns von deinem Geschäft, deinem Angebot und dem Stil, der dir gefällt…"></textarea></div>
-    </div>
+    <p class="form-nota">* Pflichtfeld. Cloudflare Turnstile wird erst beim Ausfüllen des Formulars geladen.</p>
+    <input type="hidden" name="meg_origin" value="home"><input type="hidden" name="meg_lang" value="de">
+<div class="fields">
+      <div class="field full"><label for="campo-business_name">Name des Geschäfts *</label><input id="campo-business_name" name="business_name" autocomplete="organization" placeholder="z. B. Kosmetikstudio Anna" required></div>
+      <div class="field"><label for="campo-email">E-Mail *</label><input type="email" id="campo-email" name="email" autocomplete="email" placeholder="name@email.de" required></div>
+      <div class="field"><label for="campo-phone">Telefon / WhatsApp *</label><input id="campo-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+49 / +41 ..." required></div>
+      <div class="field"><label for="campo-country">Land *</label><select id="campo-country" name="country" autocomplete="country" aria-describedby="aiuto-country" required data-swiss-hint="Land auswählen (Vorschlag: Schweiz)"><option value="">Land auswählen</option><option value="IT">Italien — EUR</option><option value="CH">Schweiz — CHF</option></select><small id="aiuto-country" style="color:var(--muted);font-size:12px">Das gewählte Land bestimmt Währung und Preis deiner Anfrage.</small></div>
+      <div class="field"><label for="campo-sector">Branche</label><select id="campo-sector" name="sector"><option value="">Bitte wählen…</option><option value="Beauty & Estetica">Beauty &amp; Kosmetik</option><option value="Barber & Parrucchieri">Barber &amp; Friseure</option><option value="Ristoranti & Bar">Restaurants &amp; Bars</option><option value="Fitness">Fitness</option><option value="Studi professionali">Kanzleien &amp; Praxen</option><option value="Officine & Auto">Werkstätten &amp; Auto</option><option value="Negozi & Boutique">Läden &amp; Boutiquen</option><option value="B&B & Hotel">B&amp;B &amp; Hotels</option><option value="Edilizia & Artigiani">Bau &amp; Handwerk</option><option value="Altro">Sonstiges</option></select></div>
+      <div class="field full"><label for="campo-package">Gewünschtes Paket</label><select id="campo-package" name="package"><option value="">Bitte wählen…</option><option value="starter">Standard 199€</option><option value="premium_ai">Premium AI 299€</option></select></div>
+<details class="meg-choice"><summary>Care, Fotos und weitere Angaben · optional</summary><div class="meg-extra">
+      <div class="field full"><label for="campo-monthly_plan">Care-Abo (optional · erster Monat gratis, falls an der Kasse angegeben)</label><select id="campo-monthly_plan" name="monthly_plan"><option value="none">Vorerst kein Care-Abo</option><option value="care_basic">Care Start 49€/Monat</option><option value="care_plus">Care Growth 89€/Monat</option><option value="care_pro">Care Pro 149€/Monat</option></select></div>
+      <div class="field"><label for="campo-city">Stadt</label><input id="campo-city" name="city" autocomplete="address-level2" placeholder="Deine Stadt"></div>
+      <div class="field full"><label for="campo-logo_file">Lade dein Logo hoch (optional)</label><input type="file" id="campo-logo_file" name="logo_file" aria-describedby="aiuto-logo_file" accept="image/png,image/jpeg,image/webp"><small id="aiuto-logo_file" style="color:var(--muted);font-size:12px">PNG, JPG oder WebP — wir verwenden es auf deiner Website.</small></div>
+      <div class="field full"><label for="campo-photo_files">Fotos deines Betriebs (optional, bis zu 6)</label><input type="file" id="campo-photo_files" name="photo_files" aria-describedby="aiuto-photo_files" multiple accept="image/jpeg,image/png,image/webp"><small id="aiuto-photo_files" style="color:var(--muted);font-size:12px">JPG, PNG oder WebP — wir verwenden sie in deiner Demo.</small></div>
+      <div class="field"><label for="campo-promo_code">Promo-Code (optional)</label><input id="campo-promo_code" name="promo_code" placeholder="z. B. PROMO DEL MESE"></div>
+      <div class="field"><label for="campo-referral_code">Freundescode (optional)</label><input id="campo-referral_code" name="referral_code" placeholder="Code der Person, die dich eingeladen hat"></div>
+      <div class="field"><label for="campo-partita_iva">MWST-/UID-Nummer (optional, für die Rechnung)</label><input id="campo-partita_iva" name="partita_iva" maxlength="24" autocomplete="off" placeholder="IT01234567890 oder CHE-123.456.789"></div>
+      <div class="field full"><label for="campo-notes">Anmerkungen (optional)</label><textarea id="campo-notes" name="notes" placeholder="Erzähl uns von deinem Geschäft, deinem Angebot und dem Stil, der dir gefällt…"></textarea></div></div></details>
+<div class="meg-offer" hidden><div class="meg-note" role="status" aria-live="polite"></div><button hidden class="meg-upgrade" type="button">Premium AI wählen</button><label class="meg-confirm" hidden><input type="checkbox" disabled>Standard mit Care Pro ohne WhatsApp-Automatisierung behalten.</label></div>
+</div>
     <label class="consent"><input type="checkbox" name="consent" value="yes" required> Ich willige in die Verarbeitung meiner Daten ein, um zu meiner Anfrage kontaktiert zu werden.</label>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAEW8QtRTrV9NOyW8" data-action="meg_intake" data-theme="light"></div>
     <button class="btn" style="width:100%;height:52px" type="submit">Anfrage senden</button>
@@ -842,7 +855,7 @@ m.addEventListener('click',function(e){if(e.target.closest('a')){document.body.c
 
 <footer><div class="wrap-wide foot-in">
   <span>© MEG Web Studio — Professionelle Websites für lokale Unternehmen</span>
-  <span>Via Cantonale 34a, 6928 Manno (TI), Schweiz</span>
+  <span>Verwaltungssitz · Via Cantonale 34a, 6928 Manno (TI), Schweiz. Wir besuchen unsere Kunden nach Vereinbarung in ihrem Betrieb.</span>
   <span><a href="/kit/">Studio Kit für Claude Code</a></span>
   <span><a href="https://pay.megwebstudio.com/privacy">Datenschutz</a></span>
   <span><a href="/meg/termini.html">AGB</a></span>
@@ -1220,7 +1233,7 @@ window.MEG_VETRINA = {
 /* Demo istantanea: dopo l'invio la pagina aspetta la demo e ne mostra il link appena è pronta;
    le foto scelte vengono rimpicciolite nel browser prima dell'invio (caricamento più rapido). */
 (function(){
-  var T = {"received": "Anfrage erhalten!", "thanks": "Danke!", "thanksName": "Danke, {name}!", "building": "Wir bereiten deine Demo vor.", "stay": "Du kannst auf dieser Seite bleiben: Den Link schicken wir dir auch per E-Mail.", "barLabel": "Demo wird vorbereitet", "readyTitle": "Deine Demo ist fertig", "readyText": "Öffne sie hier: Den Link schicken wir dir auch per E-Mail.", "open": "Demo öffnen", "later": "Wir brauchen noch etwas Zeit: Wir schicken dir die Demo per E-Mail, sobald sie fertig ist.", "tooMany": "Wir verwenden die ersten 6 Fotos."};
+  var T = {"received": "Anfrage erhalten!", "thanks": "Danke!", "thanksName": "Danke, {name}!", "building": "Wir erstellen und prüfen deine Demo.", "stay": "Du kannst die Seite schließen. Nach der Prüfung schreiben wir dir.", "barLabel": "Demo wird vorbereitet", "readyTitle": "Deine Demo ist fertig", "readyText": "Öffne sie hier: Den Link schicken wir dir auch per E-Mail.", "open": "Demo öffnen", "later": "Die Prüfung läuft. Nach der Freigabe erhältst du den Link per E-Mail.", "tooMany": "Wir verwenden die ersten 6 Fotos."};
   var ORIGINS = ['https://pay.megwebstudio.com', 'https://meg-web-studio-bot-production.up.railway.app'];
   var MAX_PHOTOS = 6;
   function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text) n.textContent = text; return n; }
@@ -1345,45 +1358,133 @@ window.MEG_VETRINA = {
   if(!f) return;
   var started = f.querySelector('input[name="form_started_at"]');
   var startSignature = f.querySelector('input[name="form_start_signature"]');
-  var attributionNames = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','msclkid'];
-  var sessionAttribution = {};
-  try { sessionAttribution = JSON.parse(sessionStorage.getItem('meg_session_attribution') || '{}') || {}; } catch(_e) { sessionAttribution = {}; }
-  var currentParams = new URLSearchParams(window.location.search || '');
-  attributionNames.forEach(function(name){ if(!sessionAttribution[name] && currentParams.get(name)){ sessionAttribution[name] = currentParams.get(name).slice(0,160); } });
-  if(!sessionAttribution.landing_url) sessionAttribution.landing_url = window.location.href.slice(0,800);
-  if(!sessionAttribution.session_referrer && document.referrer) sessionAttribution.session_referrer = document.referrer.slice(0,800);
-  try { sessionStorage.setItem('meg_session_attribution', JSON.stringify(sessionAttribution)); } catch(_e) {}
-  attributionNames.concat(['landing_url','session_referrer']).forEach(function(name){
-    if(!sessionAttribution[name]) return;
-    var input = document.createElement('input'); input.type = 'hidden'; input.name = name; input.value = sessionAttribution[name]; f.appendChild(input);
+  /* PRIMA VISITA — all'apertura della pagina da qui non parte niente: nessun dato salvato sul dispositivo e nessuna
+     richiesta (né a pay.megwebstudio.com né a Cloudflare). La firma di partenza e la verifica anti-robot di Cloudflare
+     (Turnstile) si chiedono quando la persona comincia a USARE il modulo: tocca o clicca un campo o un pulsante, oppure
+     ci scrive. Scorrere con il dito sopra il modulo, o attraversarlo con il Tab senza scrivere, non fa partire niente;
+     nemmeno un pulsante dei prezzi che sceglie il pacchetto nel modulo: non è un gesto dentro il modulo.
+     I parametri pubblicitari dell'indirizzo (gclid, fbclid, msclkid, utm_…) non vengono letti, salvati né inviati. */
+  var formTokenReady = false, tokenInCorso = null, tokenAt = 0, tokenErrori = 0, tokenErroreAlle = 0;
+  var turnstileStato = '', turnstileDa = 0, turnstileErrori = 0, turnstileId = null;   /* '' | 'carico' | 'pronto' | 'errore' */
+  var turnstileChiede = false;   /* Cloudflare sta aspettando un gesto della persona (casella da spuntare) */
+  /* il server accetta la firma solo se ha almeno 2 secondi e al massimo 2 ore (osprod/intake_security.py: età minima e
+     massima del modulo): qui si aspetta mezzo secondo in più del minimo e si rinnova la firma molto prima del massimo */
+  var ATTESA_MASSIMA = 12000, ATTESA_VERIFICA = 6000, RIPROVA_DOPO = 4000, CARICO_AL_MASSIMO = 8000, ETA_MINIMA = 2500, ETA_DA_RINNOVARE = 90 * 60 * 1000;
+  function chiediToken(){
+    if(formTokenReady) return Promise.resolve(true);
+    if(tokenInCorso) return tokenInCorso;
+    if(tokenErrori && Date.now() - tokenErroreAlle < RIPROVA_DOPO) return Promise.resolve(false);
+    tokenInCorso = fetch('https://pay.megwebstudio.com/start/form-token', {method:'GET', mode:'cors', cache:'no-store', credentials:'omit'})
+      .then(function(r){ if(!r.ok) throw new Error('token'); return r.json(); })
+      .then(function(t){ if(!t || !t.ok || !t.started_at || !t.signature) throw new Error('token'); started.value=String(t.started_at); startSignature.value=String(t.signature); formTokenReady=true; tokenAt=Date.now(); tokenErrori=0; return true; })
+      .catch(function(){ formTokenReady=false; tokenErrori++; tokenErroreAlle=Date.now(); return false; })
+      .then(function(esito){ tokenInCorso=null; return esito; });
+    return tokenInCorso;
+  }
+  function caricaTurnstile(){
+    var widget = f.querySelector('.cf-turnstile'), siteKey = widget ? (widget.getAttribute('data-sitekey') || '') : '', ora = Date.now();
+    if(!widget || !siteKey || siteKey.indexOf('__TURNSTILE_') === 0) return;
+    if(turnstileStato === 'pronto') return;
+    if(turnstileStato === 'carico' && ora - turnstileDa < CARICO_AL_MASSIMO) return;
+    if(turnstileStato === 'carico') turnstileErrori++;   /* lo script è stato chiesto ma dopo 8 secondi non è partito: si riprova */
+    else if(turnstileStato === 'errore' && ora - turnstileDa < RIPROVA_DOPO) return;
+    turnstileStato = 'carico'; turnstileDa = ora;
+    widget.style.minHeight = '71px';   /* lo spazio del riquadro c'è già prima che compaia: il pulsante «Invia» non salta */
+    window.megTurnstilePronto = function(){
+      if(turnstileStato === 'pronto') return;
+      try {
+        var opzioni = {sitekey: siteKey, theme: widget.getAttribute('data-theme') || 'auto',
+          'before-interactive-callback': function(){ turnstileChiede = true; },
+          'after-interactive-callback': function(){ turnstileChiede = false; },
+          callback: function(){ turnstileChiede = false; }};
+        if(widget.getAttribute('data-action')) opzioni.action = widget.getAttribute('data-action');
+        turnstileId = window.turnstile.render('form.formcard .cf-turnstile', opzioni);
+        turnstileStato = 'pronto';
+      } catch(_e) { turnstileStato = 'errore'; turnstileErrori++; }
+      turnstileDa = Date.now();
+    };
+    if(window.turnstile && window.turnstile.render){ window.megTurnstilePronto(); return; }
+    var vecchio = document.querySelector('script[data-meg-turnstile]');
+    if(vecchio && vecchio.parentNode) vecchio.parentNode.removeChild(vecchio);
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=megTurnstilePronto';
+    s.async = true; s.setAttribute('data-meg-turnstile', '');
+    s.onerror = function(){ turnstileStato = 'errore'; turnstileErrori++; turnstileDa = Date.now(); widget.style.minHeight = ''; if(s.parentNode) s.parentNode.removeChild(s); };
+    /* lo script è arrivato ma non è quello di Cloudflare (un blocco dei contenuti lo ha sostituito con uno vuoto) */
+    s.onload = function(){ if(!window.turnstile && turnstileStato === 'carico'){ turnstileStato = 'errore'; turnstileErrori++; turnstileDa = Date.now(); widget.style.minHeight = ''; } };
+    document.head.appendChild(s);
+  }
+  /* dopo un invio non riuscito la risposta di Cloudflare già usata non vale più: se ne chiede una nuova */
+  function rinnovaVerifica(){
+    try { if(window.turnstile && window.turnstile.reset && turnstileId !== null && turnstileId !== undefined) window.turnstile.reset(turnstileId); } catch(_e) {}
+  }
+  function arma(){ chiediToken(); caricaTurnstile(); }
+  /* lo spazio del riquadro anti-robot c'è dall'apertura (con JavaScript), come quando si disegnava subito: il pulsante
+     «Invia» non si sposta né al primo uso né quando il riquadro arriva */
+  (function(){ var w0 = f.querySelector('.cf-turnstile'); if(w0) w0.style.minHeight = '71px'; })();   /* 71 px: l'altezza misurata con il riquadro vero di Cloudflare (65 px più lo spazio della riga) */
+  f.addEventListener('click', function(e){
+    if(!e || e.isTrusted === false) return;
+    var t = e.target;
+    if(t && t.closest && t.closest('input,select,textarea,button,label')) arma();
+  }, true);
+  ['input','change'].forEach(function(tipo){
+    f.addEventListener(tipo, function(e){ if(e && e.isTrusted === false) return; arma(); }, true);
   });
-  var formTokenReady = false;
-  fetch('https://pay.megwebstudio.com/start/form-token', {method:'GET', mode:'cors', cache:'no-store', credentials:'omit'})
-    .then(function(r){ if(!r.ok) throw new Error('token'); return r.json(); })
-    .then(function(t){ if(!t || !t.ok || !t.started_at || !t.signature) throw new Error('token'); started.value=String(t.started_at); startSignature.value=String(t.signature); formTokenReady=true; })
-    .catch(function(){ formTokenReady=false; });
+  /* all'invio: firma e verifica devono esserci. Chi invia subito (campi riempiti dal browser) aspetta qualche secondo
+     che arrivino; se non arrivano, i messaggi sono quelli di prima. Restituisce 'ok', 'firma' oppure 'verifica'. */
+  function pronto(){
+    var t0 = Date.now();
+    tokenErrori = 0; tokenErroreAlle = 0; turnstileErrori = 0;   /* ogni invio riparte da zero: un errore di prima non pesa */
+    if(turnstileStato === 'errore') turnstileDa = 0;
+    return new Promise(function(done){
+      (function guarda(){
+        var risposta = f.querySelector('input[name="cf-turnstile-response"]'), ora = Date.now();
+        if(formTokenReady && ora - tokenAt > ETA_DA_RINNOVARE){ formTokenReady = false; }   /* modulo lasciato aperto a lungo: firma nuova */
+        arma();
+        var okFirma = formTokenReady && !!started.value && !!startSignature.value, okVerifica = !!(risposta && risposta.value);
+        if(okFirma && okVerifica){
+          if(ora - tokenAt < ETA_MINIMA){ setTimeout(guarda, ETA_MINIMA - (ora - tokenAt) + 20); return; }
+          done('ok'); return;
+        }
+        if(!okFirma && tokenErrori >= 2 && !tokenInCorso){ done('firma'); return; }
+        if(okFirma && turnstileErrori >= 2 && turnstileStato !== 'pronto'){ done('verifica'); return; }
+        /* la verifica è disegnata e aspetta un gesto della persona: lo si dice subito, come prima */
+        if(okFirma && turnstileStato === 'pronto' && turnstileChiede){ done('verifica'); return; }
+        /* la verifica è disegnata ma non ha ancora una risposta (sta lavorando, o si sta rinnovando): si aspetta
+           qualche secondo, poi il messaggio di prima */
+        if(okFirma && turnstileStato === 'pronto' && ora - t0 > ATTESA_VERIFICA){ done('verifica'); return; }
+        if(ora - t0 > ATTESA_MASSIMA){ done(okFirma ? 'verifica' : 'firma'); return; }
+        setTimeout(guarda, 200);
+      })();
+    });
+  }
+
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var consent = f.querySelector('input[name="consent"]');
-    if(consent && !consent.checked){ alert('Bitte akzeptiere die Datenverarbeitung, um die Anfrage zu senden.'); return; }
+    if(consent && !consent.checked){ alert('Bitte bestätige die Datenverarbeitung.'); return; }
     var biz = ((f.querySelector('input[name="business_name"]')||{}).value || '').trim();
     var em  = ((f.querySelector('input[name="email"]')||{}).value || '').trim();
-    if(!biz || !em){ alert('Bitte gib mindestens den Namen des Geschäfts und die E-Mail an.'); return; }
-    if(!formTokenReady || !started.value || !startSignature.value){ fail('Die Sicherheitsprüfung ist noch nicht bereit. Bitte lade die Seite neu und versuche es erneut.'); return; }
+    if(!biz || !em){ alert('Bitte gib den Firmennamen und die E-Mail-Adresse an.'); return; }
     var widget = f.querySelector('.cf-turnstile');
     var siteKey = widget ? (widget.getAttribute('data-sitekey') || '') : '';
-    if(!siteKey || siteKey.indexOf('__TURNSTILE_') === 0){ fail('Die Anti-Bot-Prüfung ist noch nicht konfiguriert. Bitte versuche es später erneut.'); return; }
-    var turnstileToken = f.querySelector('input[name="cf-turnstile-response"]');
-    if(!turnstileToken || !turnstileToken.value){ fail('Bitte schließe vor dem Senden die Anti-Bot-Prüfung ab.'); return; }
+    if(!siteKey || siteKey.indexOf('__TURNSTILE_') === 0){ fail('Die Prüfung ist nicht verfügbar. Bitte später erneut versuchen.'); return; }
     var btn = f.querySelector('button[type="submit"]');
     var oldLabel = btn ? btn.textContent : '';
     if(btn){ btn.disabled = true; btn.textContent = 'Wird gesendet…'; }
     var url = f.action + (f.action.indexOf('?')<0 ? '?' : '&') + 'format=json';
-    (window.MEGPhotos ? window.MEGPhotos.prepare(f) : Promise.resolve(new FormData(f)))
-      .then(function(body){ return fetch(url, { method:'POST', body:body, headers:{ 'X-Requested-With':'fetch' } }); })
-      .then(function(r){ return r.json().catch(function(){ return { ok:false, message:'Ungültige Antwort vom Server.' }; }); })
-      .then(function(res){ if(res && res.ok){ success(res); } else { fail((res && res.message) || 'Senden fehlgeschlagen. Bitte versuch es gleich noch einmal.'); } })
-      .catch(function(){ fail('Verbindung fehlgeschlagen. Prüfe dein Netz und versuch es erneut.'); });
+    /* firma e verifica anti-robot si chiedono al primo uso del modulo: qui si aspetta che ci siano, così chi invia
+       subito non riceve un errore. I controlli e i messaggi sono quelli di prima. Se l'invio non riesce, la risposta
+       di Cloudflare già usata viene rinnovata: al secondo tentativo ne parte una valida. */
+    pronto().then(function(esito){
+      if(esito === 'firma'){ fail('Die Prüfung ist noch nicht bereit. Bitte lade die Seite neu.'); return; }
+      if(esito === 'verifica'){ fail('Bitte schließe die Sicherheitsprüfung ab.'); return; }
+      (window.MEGPhotos ? window.MEGPhotos.prepare(f) : Promise.resolve(new FormData(f)))
+        .then(function(body){ return fetch(url, { method:'POST', body:body, headers:{ 'X-Requested-With':'fetch' } }); })
+        .then(function(r){ return r.json().catch(function(){ return { ok:false, message:'Ungültige Serverantwort.' }; }); })
+        .then(function(res){ if(res && res.ok){ success(res); } else { rinnovaVerifica(); fail((res && res.message) || 'Senden fehlgeschlagen. Bitte versuche es erneut.'); } })
+        .catch(function(){ rinnovaVerifica(); fail('Bitte überprüfe deine Verbindung und versuche es erneut.'); });
+    });
     function success(res){
       if(res && res.status_token && window.MEGDemoLive){ window.MEGDemoLive.start(f, res.status_token, biz); return; }
       f.innerHTML = '<div style="text-align:center;padding:30px 10px">'
@@ -1392,14 +1493,14 @@ window.MEG_VETRINA = {
         + '<p style="color:#6e6e73;font-size:17px;margin:0 0 6px;line-height:1.5">Danke'+(biz?(', '+biz.replace(/[<>]/g,'')):'')+'! Wir prüfen deine Anfrage und bereiten die Demo vor.</p>'
         + '<p style="color:#86868b;font-size:14px;margin:0">Wir senden sie erst per E-Mail, nachdem sie die Qualitätsprüfung bestanden hat.</p>'
         + '</div>';
-      f.scrollIntoView({behavior:'smooth', block:'center'});
+      f.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'center'});
     }
     function fail(msg){
       if(btn){ btn.disabled = false; btn.textContent = oldLabel || 'Anfrage senden'; }
       var box = f.querySelector('.intake-error');
       if(!box){ box = document.createElement('div'); box.className='intake-error'; box.setAttribute('role','alert'); box.style.cssText='margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#fff2f2;border:1px solid #f3c2c2;color:#b3261e;font-size:14px;text-align:center'; f.appendChild(box); }
       box.textContent = msg;
-      box.scrollIntoView({behavior:'smooth', block:'center'});
+      box.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'center'});
     }
   });
 })();
@@ -1430,5 +1531,7 @@ window.MEG_VETRINA = {
   });
 })();
 </script>
+<dialog id="mestieri" aria-labelledby="meg-titolo"><div class="meg-options"><button class="meg-close" type="button" aria-label="Schließen">×</button><div class="meg-small">Kostenlose Simulation</div><h2 id="meg-titolo">Teste eine Website für deinen Betrieb.</h2><p>Wähle ein Premium-AI-Beispiel. Die Seiten sind auf Italienisch. Teste die Buchung auf Deutsch ohne persönliche Daten.</p><div class="meg-index"><a href="/meg/demos/beauty/premium/?prova=1">Beauty &amp; Kosmetik <span aria-hidden="true">↗</span></a><a href="/meg/demos/barber/premium/?prova=1">Barber &amp; Friseure <span aria-hidden="true">↗</span></a><a href="/meg/demos/restaurant/premium/?prova=1">Restaurants &amp; Bars <span aria-hidden="true">↗</span></a><a href="/meg/demos/fitness/premium/?prova=1">Fitness <span aria-hidden="true">↗</span></a><a href="/meg/demos/professional/premium/?prova=1">Kanzleien &amp; Praxen <span aria-hidden="true">↗</span></a><a href="/meg/demos/automotive/premium/?prova=1">Werkstätten &amp; Auto <span aria-hidden="true">↗</span></a><a href="/meg/demos/retail/premium/?prova=1">Läden &amp; Boutiquen <span aria-hidden="true">↗</span></a><a href="/meg/demos/hotel/premium/?prova=1">B&amp;B &amp; Hotels <span aria-hidden="true">↗</span></a><a href="/meg/demos/construction/premium/?prova=1">Bau &amp; Handwerk <span aria-hidden="true">↗</span></a></div><a class="meg-more" href="#demo">Standard und Premium AI vergleichen ›</a></div></dialog>
+<script src="/meg/percorso.js"></script>
 </body>
 </html>

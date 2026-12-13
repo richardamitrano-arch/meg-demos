@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
+<script>if(location.hash==='#richiesta'){document.documentElement.classList.add('meg-return');window.addEventListener('load',()=>{document.getElementById('richiesta').scrollIntoView({behavior:'instant'});requestAnimationFrame(()=>document.documentElement.classList.remove('meg-return'))},{once:true})}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MEG Web Studio — Impiegati del futuro e siti per attività locali</title>
@@ -1212,17 +1213,23 @@ body.idf-top:not(.m-open) nav .nav-links a.blue:focus-visible,nav .nav-links a.b
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+  "@type": "LocalBusiness",
   "@id": "https://megwebstudio.com/#studio",
   "name": "MEG Web Studio",
+  "legalName": "Richard Amitrano",
   "url": "https://megwebstudio.com/",
   "logo": "https://megwebstudio.com/assets/logo.png",
   "image": "https://megwebstudio.com/meg/hero_poster.jpg",
-  "description": "Impiegati del futuro: agenti di intelligenza artificiale per le attività locali; il primo, Reception Voce, è in arrivo. Siti professionali su misura per attività locali: eleganti, veloci, pensati per trasformare le ricerche online in clienti e, con il Premium AI, prenotazioni. Il sito definitivo va online dopo che riceviamo i tuoi materiali e il tuo ok sui contenuti.",
   "email": "info@megwebstudio.com",
+  "description": "Studio digitale di Manno, in Canton Ticino. Realizzazione di siti web per PMI, prenotazioni online, chat per appuntamenti e automazioni aziendali.",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "IDI svizzero",
+    "value": "CHE-161.554.535",
+    "url": "https://www.uid.admin.ch/Detail.aspx?uid_id=CHE-161.554.535&lang=it"
+  },
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Via Cantonale 34a",
     "postalCode": "6928",
     "addressLocality": "Manno",
     "addressRegion": "TI",
@@ -1231,11 +1238,11 @@ body.idf-top:not(.m-open) nav .nav-links a.blue:focus-visible,nav .nav-links a.b
   "areaServed": [
     {
       "@type": "Country",
-      "name": "Switzerland"
+      "name": "Svizzera"
     },
     {
       "@type": "Country",
-      "name": "Italy"
+      "name": "Italia"
     }
   ],
   "sameAs": [
@@ -1244,13 +1251,14 @@ body.idf-top:not(.m-open) nav .nav-links a.blue:focus-visible,nav .nav-links a.b
   ]
 }
 </script>
+<link rel="stylesheet" href="/meg/percorso.css">
 </head>
 <body id="top">
 <div class="mg-fascia n" aria-hidden="true"></div><div class="mg-fascia b" aria-hidden="true"></div>
 <a class="mg-salta" href="#contenuto">Salta al contenuto</a>
 <button type="button" class="mg-salta" data-mg-ferma hidden>Ferma le animazioni</button>
 <div class="meg-ratebar">💳 Paga a rate i nostri pacchetti, in modo semplice e flessibile. <a href="#rate">Scopri &rsaquo;</a></div>
-<script>/* Banner "paga a rate": ACCENDERE (true) solo quando le rate sono attive nel checkout Shopify (Scalapay/Klarna/PayPal in 3 rate) */ var MEG_RATE_ENABLED=true; if(MEG_RATE_ENABLED){document.documentElement&&document.body&&document.body.classList.add('rate-on');}</script>
+<script>/* Banner "paga a rate": ACCENDERE (true) solo quando le rate sono attive nel checkout Shopify (Scalapay/Klarna/PayPal in 3 rate) */ var MEG_RATE_ENABLED=false; if(MEG_RATE_ENABLED){document.documentElement&&document.body&&document.body.classList.add('rate-on');}</script>
 <script>/* la home apre sul nero di «Impiegati del futuro»: le barre partono scure; lo script dopo la sezione le tiene allineate a quello che c'è sotto */ if(document.body)document.body.classList.add('idf-top');(function(t){if(t)t.setAttribute('content','#000000');})(document.querySelector('meta[name="theme-color"]'));</script>
 <script>/* Scene della pagina (versione 5): si accendono prima del primo disegno, così niente passa dallo stato fermo a quello animato sotto gli occhi. Senza JavaScript, con «Riduci movimento» o se il motore più sotto non parte entro 4 secondi, la classe «mg-js» non c'è (o viene tolta) e tutto è visibile, fermo e leggibile. */
 (function(w,d){try{var h=d.documentElement;if(!w.requestAnimationFrame)return;
@@ -1302,7 +1310,7 @@ body.idf-top:not(.m-open) nav .nav-links a.blue:focus-visible,nav .nav-links a.b
     <div class="nav-item"><a href="#faq">Supporto</a><div class="nav-drop"><div class="nav-drop-in">
       <div class="nd-h">Siamo qui per te</div>
       <a href="#faq">Domande frequenti</a>
-      <a href="#reception-voce">Compra gli impiegati del futuro</a>
+      <a href="#settori" data-mestieri>Prova il sito</a>
       <a href="#whatsapp">Automazione WhatsApp</a>
       <button type="button" class="nd-b" data-mg-privacy hidden>Privacy e preferenze</button>
     </div></div></div>
@@ -1310,9 +1318,9 @@ body.idf-top:not(.m-open) nav .nav-links a.blue:focus-visible,nav .nav-links a.b
     <span class="nav-lang" style="display:inline-flex;align-items:center;gap:7px"><a href="/" hreflang="it" title="Italiano" style="font-weight:600;color:var(--blue);opacity:1">IT</a><span style="color:var(--muted);opacity:.5">·</span><a href="/en/" hreflang="en" title="English">EN</a><span style="color:var(--muted);opacity:.5">·</span><a href="/de/" hreflang="de" title="Deutsch">DE</a></span>
     <button type="button" class="nav-ferma" data-mg-ferma hidden aria-label="Ferma le animazioni" title="Ferma le animazioni"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g class="pa"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></g><path class="pl" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z"/></svg></button>
     <a class="nav-cart" href="#prezzi" title="Confronta i prezzi" aria-label="Confronta i prezzi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="19" cy="20" r="1.4"/><path d="M2 2h3l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L22.5 6H6.2"/></svg></a>
-    <a class="blue" href="#reception-voce">Compra gli impiegati del futuro</a>
+    <a class="blue" href="#settori" data-mestieri>Prova il sito</a>
   </div>
-  <a class="nav-cta" href="#reception-voce">Compra gli impiegati del futuro</a>
+  <a class="nav-cta" href="#settori" data-mestieri>Prova il sito</a>
   <button class="nav-burger" id="navBurger" aria-label="Apri il menu" aria-expanded="false" aria-controls="mMenu"><span></span><span></span><span></span></button>
 </div></nav>
 <div class="m-menu" id="mMenu">
@@ -1327,7 +1335,7 @@ body.idf-top:not(.m-open) nav .nav-links a.blue:focus-visible,nav .nav-links a.b
   <a href="#faq">Supporto</a>
   <a href="https://pay.megwebstudio.com/portale/login" target="_blank" rel="noopener">Area Cliente</a>
   <div class="m-lang" style="display:flex;gap:10px;align-items:center;padding:16px 2px 6px"><a href="/" hreflang="it" style="display:inline-flex;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:var(--blue);border-color:var(--blue);color:#fff">IT</a><a href="/en/" hreflang="en" style="display:inline-flex;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px">EN</a><a href="/de/" hreflang="de" style="display:inline-flex;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13.5px">DE</a></div>
-  <a class="m-cta" href="#reception-voce">Compra gli impiegati del futuro</a>
+  <a class="m-cta" href="#settori" data-mestieri>Prova il sito</a>
   <div class="m-util"><button type="button" data-mg-privacy hidden>Privacy e preferenze</button><button type="button" data-mg-ferma hidden>Ferma animazioni</button></div>
 </div>
 <script>
@@ -1611,7 +1619,8 @@ body.rate-on #impiegati{--idf2-top:88px}
   <div class="idf2-intro">
     <span class="kicker">Novità</span>
     <h1>Impiegati <br>del <span class="grad">futuro.</span></h1>
-    <p>Gli agenti AI di cui tutti parlano, pensati per le attività come la tua. Il primo è in arrivo.</p>
+    <p>Il sito prende appuntamenti anche mentre lavori. Prova a prenotare e guarda cosa compare in agenda.</p>
+    <div class="meg-action"><a href="#settori" data-mestieri>Scegli la tua attività</a><a href="#reception-voce">Reception Voce · in arrivo ›</a></div>
   </div>
   <div class="idf2-track"><div class="idf2-pin">
     <div class="idf2-scene">
@@ -2111,7 +2120,7 @@ body.rate-on #impiegati{--idf2-top:88px}
         <a class="cf-btn" href="mailto:info@megwebstudio.com?subject=Lista%20d%27attesa%20Impiegati%20del%20futuro">Entra nella lista d'attesa</a>
       </div>
       <div class="cf-acceso">
-        <a class="cf-btn" href="#reception-voce">Compra gli impiegati del futuro</a>
+        <a class="cf-btn" href="#settori" data-mestieri>Prova il sito</a>
       </div>
     </div>
   </div>
@@ -2355,7 +2364,7 @@ body.rate-on #impiegati{--idf2-top:88px}
       <a class="link" href="#care">Disponibile con Care Pro <span class="chev">&rarr;</span></a>
     </article>
   </div>
-</div></section>
+</div><div class="meg-examples"><a data-vertical href="/siti/parrucchieri/">Sito per parrucchieri</a><a data-vertical href="/siti/ristoranti/">Sito per ristoranti</a><a href="https://maps.app.goo.gl/YyCvDQ5XPpENYNBt8" rel="noopener">MEG Web Studio · Google Maps ↗</a></div></section>
 <section id="come" class="mg-chiaro"><div class="wrap-wide">
   <div class="sec-title" data-entra><h2>Dal messaggio al sito.</h2><p>Un percorso unico. Tu scrivi, al resto pensiamo noi.</p></div>
   <ol class="mg-filo" role="list" data-scena="filo-sito" data-pezzi=".mg-passo" data-battute="4" data-tempi="300,1500,1600,1600">
@@ -2399,11 +2408,11 @@ body.rate-on #impiegati{--idf2-top:88px}
     <div class="price" data-entra><div class="pname" role="heading" aria-level="3">Standard</div><div class="amt">199€</div><div class="per">una tantum</div>
       <p class="mg-cose">Per presentarti e farti contattare: il sito è online su un link, cioè un indirizzo MEG. Il tuo dominio arriva con il Premium AI.</p>
       <ul><li><span class="ck">✓</span> Sito professionale su link incluso</li><li><span class="ck">✓</span> Struttura e contenuti per il tuo settore</li><li><span class="ck">✓</span> WhatsApp ed email di contatto</li><li><span class="ck">✓</span> Anteprima Premium AI per 7 giorni</li></ul>
-      <a class="btn btn-line" href="#richiesta" data-package="starter">Richiedi Standard</a><a class="acq" href="#richiesta" data-package="starter">Paghi online dopo la demo &rsaquo;</a></div>
+      <a class="btn btn-line" href="#richiesta" data-package="starter">Richiedi Standard</a></div>
     <div class="price feat-card" data-entra style="--i:1"><span class="tag">Consigliato</span><div class="pname" role="heading" aria-level="3">Premium AI</div><div class="amt">299€</div><div class="per">una tantum · dominio incluso 1° anno</div>
       <p class="mg-cose">Tutto lo Standard, e in più le prenotazioni dal sito. Il dominio, cioè il tuo indirizzo web, è compreso per il primo anno.</p>
       <ul><li><span class="ck">✓</span> Sito avanzato + dominio business</li><li><span class="ck">✓</span> Prenotazioni e chat appuntamenti</li><li><span class="ck">✓</span> Conferme e promemoria automatici</li><li><span class="ck">✓</span> Dashboard del titolare</li></ul>
-      <a class="btn" href="#richiesta" data-package="premium_ai">Richiedi Premium AI</a><a class="acq" href="#richiesta" data-package="premium_ai">Paghi online dopo la demo &rsaquo;</a></div>
+      <a class="btn" href="#richiesta" data-package="premium_ai">Richiedi Premium AI</a></div>
   </div>
   <p class="sc-hint" style="margin-top:22px">Il dominio del Premium AI è incluso il primo anno. Dal secondo anno il rinnovo è facoltativo: decidi tu, e il costo te lo diciamo prima della scadenza.</p>
   <div class="trust" data-entra style="display:flex;gap:14px 28px;justify-content:center;flex-wrap:wrap;margin-top:26px;font-size:14.5px;color:var(--muted)">
@@ -2549,29 +2558,32 @@ body.rate-on #impiegati{--idf2-top:88px}
   <div class="faq" data-entra><details><summary>Cosa è incluso nel sito Standard?</summary><p>Un sito professionale pronto e online su link, con contenuti pensati per il tuo settore, contatti WhatsApp ed email, e l'anteprima del Premium AI per 7 giorni. Pagamento una tantum, nessun costo nascosto.</p></details><details><summary>Cosa aggiunge il Premium AI?</summary><p>Il dominio business incluso il primo anno, la chat appuntamenti con conferme e promemoria automatici, un'esperienza più evoluta e la dashboard del titolare.</p></details><details><summary>Il dominio è incluso?</summary><p>Sì: con il Premium AI il dominio è incluso per il primo anno. Con lo Standard il sito è online su un link dedicato e puoi fare l'upgrade quando vuoi.</p></details><details><summary>Come funziona il Care?</summary><p>È l'abbonamento opzionale che tiene il sito vivo: modifiche e immagini social ogni mese; dal piano Growth anche promo e campagne stagionali. Da 49€/mese; il primo mese è gratis se indicato al checkout; si disdice quando vuoi.</p></details><details><summary>Posso disdire quando voglio?</summary><p>Sì. Puoi chiedere la disdetta in qualsiasi momento dalla tua Area Cliente, senza penali. Ricevi una conferma separata quando il rinnovo su Shopify è bloccato. Il servizio resta disponibile fino alla fine del periodo già pagato.</p></details><details><summary>In quanto tempo è pronto il sito?</summary><p>La demo viene preparata dopo l’invio dei dati e dei materiali. Ricevi il link quando supera i controlli. Il sito definitivo viene completato dopo il tuo ok sui contenuti.</p></details><details><summary>Devo saper usare un programma per gestirlo?</summary><p>No: ce ne occupiamo noi. Con il Care chiedi le modifiche e le facciamo, senza editor da imparare.</p></details></div>
 </div></section>
 <section id="richiesta" class="alt"><div class="wrap">
-  <div class="sec-title reveal"><h2>Richiedi la tua demo.</h2><p>Lasciaci due dati: ti prepariamo l'anteprima del sito per la tua attività. Nessun impegno.</p></div>
+  <div class="sec-title reveal"><h2>Richiedi la tua demo.</h2><p>Indicaci l’attività e come ricontattarti. Riceverai la demo dopo la verifica, senza impegno.</p></div>
   <div class="formwrap reveal"><form class="formcard" method="post" action="https://pay.megwebstudio.com/start" enctype="multipart/form-data">
     <input class="honeypot" type="text" name="mws_hp_field" id="mws_hp_field" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" value="" aria-hidden="true">
     <input type="hidden" name="form_started_at" value="">
     <input type="hidden" name="form_start_signature" value="">
     <p class="form-nota">I campi con * sono obbligatori.</p>
     <p class="form-nota">Quando inizi a compilare il modulo si carica la verifica anti-spam di Cloudflare (Turnstile).</p>
-    <div class="fields">
+    <input type="hidden" name="meg_origin" value="home"><input type="hidden" name="meg_lang" value="it">
+<div class="fields">
       <div class="field full"><label for="campo-business_name">Nome attività *</label><input id="campo-business_name" name="business_name" autocomplete="organization" placeholder="Es. Anna Estetica" required></div>
       <div class="field"><label for="campo-email">Email *</label><input type="email" id="campo-email" name="email" autocomplete="email" placeholder="nome@example.com" required></div>
       <div class="field"><label for="campo-phone">Telefono / WhatsApp *</label><input id="campo-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+39 ..." required></div>
       <div class="field"><label for="campo-country">Paese *</label><select id="campo-country" name="country" autocomplete="country" aria-describedby="aiuto-country" required data-swiss-hint="Seleziona il Paese (suggerito: Svizzera)"><option value="">Seleziona il Paese</option><option value="IT">Italia — EUR</option><option value="CH">Svizzera — CHF</option></select><small id="aiuto-country" style="color:var(--muted);font-size:12px">Il Paese scelto determina valuta e prezzo della richiesta.</small></div>
-      <div class="field"><label for="campo-city">Città</label><input id="campo-city" name="city" autocomplete="address-level2" placeholder="La tua città"></div>
       <div class="field"><label for="campo-sector">Settore</label><select id="campo-sector" name="sector"><option value="">Scegli…</option><option>Beauty & Estetica</option><option>Barber & Parrucchieri</option><option>Ristoranti & Bar</option><option>Fitness</option><option>Studi professionali</option><option>Officine & Auto</option><option>Negozi & Boutique</option><option>B&B & Hotel</option><option>Edilizia & Artigiani</option><option>Altro</option></select></div>
       <div class="field full"><label for="campo-package">Pacchetto di interesse</label><select id="campo-package" name="package"><option value="">Scegli…</option><option value="starter">Standard 199€</option><option value="premium_ai">Premium AI 299€</option></select></div>
+<details class="meg-choice"><summary>Aggiungi Care, foto o altri dettagli · facoltativo</summary><div class="meg-extra">
       <div class="field full"><label for="campo-monthly_plan">Piano Care (facoltativo · primo mese gratis se indicato al checkout)</label><select id="campo-monthly_plan" name="monthly_plan"><option value="none">Nessun Care per ora</option><option value="care_basic">Care Start 49€/mese</option><option value="care_plus">Care Growth 89€/mese</option><option value="care_pro">Care Pro 149€/mese</option></select></div>
+      <div class="field"><label for="campo-city">Città</label><input id="campo-city" name="city" autocomplete="address-level2" placeholder="La tua città"></div>
       <div class="field full"><label for="campo-logo_file">Carica il tuo logo (facoltativo)</label><input type="file" id="campo-logo_file" name="logo_file" aria-describedby="aiuto-logo_file" accept="image/png,image/jpeg,image/webp"><small id="aiuto-logo_file" style="color:var(--muted);font-size:12px">PNG, JPG o WebP — lo useremo nel tuo sito.</small></div>
       <div class="field full"><label for="campo-photo_files">Foto della tua attività (facoltativo, fino a 6)</label><input type="file" id="campo-photo_files" name="photo_files" aria-describedby="aiuto-photo_files" multiple accept="image/jpeg,image/png,image/webp"><small id="aiuto-photo_files" style="color:var(--muted);font-size:12px">JPG, PNG o WebP — le useremo nella tua demo.</small></div>
       <div class="field"><label for="campo-promo_code">Codice promo (facoltativo)</label><input id="campo-promo_code" name="promo_code" placeholder="es. il codice ricevuto"></div>
       <div class="field"><label for="campo-referral_code">Codice amico (facoltativo)</label><input id="campo-referral_code" name="referral_code" placeholder="codice di chi ti ha invitato"></div>
       <div class="field"><label for="campo-partita_iva">Partita IVA / UID (facoltativo, per la fattura)</label><input id="campo-partita_iva" name="partita_iva" maxlength="24" autocomplete="off" placeholder="IT01234567890 o CHE-123.456.789"></div>
-      <div class="field full"><label for="campo-notes">Note (facoltativo)</label><textarea id="campo-notes" name="notes" placeholder="Raccontaci la tua attività, cosa offri, lo stile che ti piace…"></textarea></div>
-    </div>
+      <div class="field full"><label for="campo-notes">Note (facoltativo)</label><textarea id="campo-notes" name="notes" placeholder="Raccontaci la tua attività, cosa offri, lo stile che ti piace…"></textarea></div></div></details>
+<div class="meg-offer" hidden><div class="meg-note" role="status" aria-live="polite"></div><button hidden class="meg-upgrade" type="button">Scegli Premium AI</button><label class="meg-confirm" hidden><input type="checkbox" disabled>Voglio Standard con Care Pro senza automazione WhatsApp.</label></div>
+</div>
     <label class="consent"><input type="checkbox" name="consent" value="yes" required> Acconsento al trattamento dei dati per essere ricontattato riguardo alla mia richiesta. *</label>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAEW8QtRTrV9NOyW8" data-action="meg_intake" data-theme="light"></div>
     <noscript><p class="form-nota">Per inviare il modulo serve JavaScript. In alternativa scrivi a <a href="mailto:info@megwebstudio.com">info@megwebstudio.com</a>.</p></noscript>
@@ -2582,7 +2594,7 @@ body.rate-on #impiegati{--idf2-top:88px}
 
 <footer><div class="wrap-wide foot-in">
   <span>© MEG Web Studio — Siti professionali per attività locali</span>
-  <span>Via Cantonale 34a, 6928 Manno (TI), Svizzera</span>
+  <span>Sede amministrativa · Via Cantonale 34a, 6928 Manno (TI), Svizzera. Incontriamo i clienti presso le loro sedi su appuntamento.</span>
   <span><a href="/kit/">Studio Kit per Claude Code</a></span>
   <span><a href="https://pay.megwebstudio.com/privacy">Privacy</a></span>
   <span><button type="button" class="mg-prefs" data-mg-privacy hidden>Privacy e preferenze</button></span>
@@ -3438,7 +3450,7 @@ window.MEG_VETRINA = {
 /* Demo istantanea: dopo l'invio la pagina aspetta la demo e ne mostra il link appena è pronta;
    le foto scelte vengono rimpicciolite nel browser prima dell'invio (caricamento più rapido). */
 (function(){
-  var T = {"received": "Richiesta ricevuta!", "thanks": "Grazie!", "thanksName": "Grazie, {name}!", "building": "Stiamo preparando la tua demo.", "stay": "Puoi restare su questa pagina: il link ti arriva anche per email.", "barLabel": "Preparazione della demo", "readyTitle": "La tua demo è pronta", "readyText": "Aprila qui: il link ti arriva anche per email.", "open": "Apri la demo", "later": "Ci serve ancora un po' di tempo: te la mandiamo per email appena è pronta.", "tooMany": "Useremo le prime 6 foto."};
+  var T = {"received": "Richiesta ricevuta!", "thanks": "Grazie!", "thanksName": "Grazie, {name}!", "building": "Prepariamo e verifichiamo la tua demo.", "stay": "Puoi chiudere questa pagina. Ti scriveremo dopo il controllo.", "barLabel": "Preparazione della demo", "readyTitle": "La tua demo è pronta", "readyText": "Aprila qui: il link ti arriva anche per email.", "open": "Apri la demo", "later": "La verifica è in corso. Ti invieremo il link dopo l’approvazione.", "tooMany": "Useremo le prime 6 foto."};
   var ORIGINS = ['https://pay.megwebstudio.com', 'https://meg-web-studio-bot-production.up.railway.app'];
   var MAX_PHOTOS = 6;
   function el(tag, cls, text){ var n = document.createElement(tag); if(cls) n.className = cls; if(text) n.textContent = text; return n; }
@@ -3735,5 +3747,7 @@ window.MEG_VETRINA = {
   });
 })();
 </script>
+<dialog id="mestieri" aria-labelledby="meg-titolo"><div class="meg-options"><button class="meg-close" type="button" aria-label="Chiudi">×</button><div class="meg-small">Simulazione gratuita</div><h2 id="meg-titolo">Prova il sito per la tua attività.</h2><p>Scegli un esempio Premium AI. Prova la prenotazione senza inserire dati.</p><div class="meg-index"><a href="/meg/demos/beauty/premium/?prova=1">Beauty & Estetica <span aria-hidden="true">↗</span></a><a href="/meg/demos/barber/premium/?prova=1">Barber & Parrucchieri <span aria-hidden="true">↗</span></a><a href="/meg/demos/restaurant/premium/?prova=1">Ristoranti & Bar <span aria-hidden="true">↗</span></a><a href="/meg/demos/fitness/premium/?prova=1">Fitness <span aria-hidden="true">↗</span></a><a href="/meg/demos/professional/premium/?prova=1">Studi professionali <span aria-hidden="true">↗</span></a><a href="/meg/demos/automotive/premium/?prova=1">Officine & Auto <span aria-hidden="true">↗</span></a><a href="/meg/demos/retail/premium/?prova=1">Negozi & Boutique <span aria-hidden="true">↗</span></a><a href="/meg/demos/hotel/premium/?prova=1">B&B & Hotel <span aria-hidden="true">↗</span></a><a href="/meg/demos/construction/premium/?prova=1">Edilizia & Artigiani <span aria-hidden="true">↗</span></a></div><a class="meg-more" href="#settori">Confronta Standard e Premium AI ›</a></div></dialog>
+<script src="/meg/percorso.js"></script>
 </body>
 </html>
