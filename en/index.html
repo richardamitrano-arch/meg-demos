@@ -1041,9 +1041,9 @@ window.MEG_VETRINA = {
   clients: [],
   // Esempi (anteprime dei nostri demo premium) finché non ci sono clienti reali:
   examples: [
-    {name:"Estetica Lumière", sector:"Beauty salon", city:"Como", domain:"esteticalumiere.it", url:"/meg/demos/beauty/premium/", img:"/meg/img/vetrina/beauty.jpg", desc:"Face and body treatments, online booking and gift cards."},
-    {name:"Trattoria del Borgo", sector:"Restaurant", city:"Verona", domain:"trattoriadelborgo.it", url:"/meg/demos/restaurant/premium/", img:"/meg/img/vetrina/restaurant.jpg", desc:"Local cuisine and table bookings with instant confirmation."},
-    {name:"Atelier Barber", sector:"Barber shop", city:"Varese", domain:"atelierbarbervarese.it", url:"/meg/demos/barber/premium/", img:"/meg/img/vetrina/barber.jpg", desc:"Tailored haircuts and beard trims, time slots and quick booking."}
+    {name:"Estetica Luce", sector:"Beauty salon", city:"Como", domain:"Demo Premium AI", url:"/meg/demos/beauty/premium/", img:"/meg/img/home/vetrina-beauty.jpg", desc:"Face and body treatments with online booking."},
+    {name:"Trattoria Bella", sector:"Restaurant", city:"Como", domain:"Demo Premium AI", url:"/meg/demos/restaurant/premium/", img:"/meg/img/home/vetrina-restaurant.jpg", desc:"Local cuisine and table bookings with instant confirmation."},
+    {name:"Barber Studio", sector:"Barber shop", city:"Como", domain:"Demo Premium AI", url:"/meg/demos/barber/premium/", img:"/meg/img/home/vetrina-barber.jpg", desc:"Tailored haircuts and beard trims, time slots and quick booking."}
   ]
 };
 (function(){
@@ -1064,7 +1064,7 @@ window.MEG_VETRINA = {
   var cta   = real ? '' : '<a class="vt-cta" href="#richiesta">Put your business in the spotlight &rarr;</a>';
   var h =
     '<article class="vt-card">'
-    + '<a class="vt-shot" href="'+esc(feat.url)+'" target="_blank" rel="noopener">'
+    + '<a class="vt-shot" href="'+esc(feat.url)+'" target="_blank" rel="noopener" aria-label="'+esc(feat.name)+', '+(real?'visit the site':'view example')+' (opens in a new tab)">'
     +   '<div class="vt-bar"><i></i><i></i><i></i><div class="vt-url">&#128274; '+esc(feat.domain||'')+'</div></div>'
     +   '<div class="vt-img" style="background-image:url(\''+esc(feat.img)+'\')"></div>'
     + '</a>'
@@ -1078,7 +1078,7 @@ window.MEG_VETRINA = {
     + '</div>'
     + '</article>';
   if(rest.length){
-    h += '<div class="vt-qlabel">Coming up next</div><div class="vt-queue">';
+    h += '<div class="vt-qlabel">'+(real?'Coming up next':'More examples')+'</div><div class="vt-queue">';
     rest.forEach(function(o){
       h += '<a class="vt-mini" href="'+esc(o.url)+'" target="_blank" rel="noopener">'
          +   '<div class="m-img" style="background-image:url(\''+esc(o.img)+'\')"></div>'

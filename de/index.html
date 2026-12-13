@@ -1046,9 +1046,9 @@ window.MEG_VETRINA = {
   clients: [],
   // Esempi (anteprime dei nostri demo premium) finché non ci sono clienti reali:
   examples: [
-    {name:"Estetica Lumière", sector:"Kosmetikstudio", city:"Como", domain:"esteticalumiere.it", url:"/meg/demos/beauty/premium/", img:"/meg/img/vetrina/beauty.jpg", desc:"Gesichts- und Körperbehandlungen, Online-Buchung und Gutscheine."},
-    {name:"Trattoria del Borgo", sector:"Restaurant", city:"Verona", domain:"trattoriadelborgo.it", url:"/meg/demos/restaurant/premium/", img:"/meg/img/vetrina/restaurant.jpg", desc:"Regionale Küche und Tischreservierung mit sofortiger Bestätigung."},
-    {name:"Atelier Barber", sector:"Barbershop", city:"Varese", domain:"atelierbarbervarese.it", url:"/meg/demos/barber/premium/", img:"/meg/img/vetrina/barber.jpg", desc:"Schnitt und Bart nach Maß, Zeitfenster und schnelle Buchung."}
+    {name:"Estetica Luce", sector:"Kosmetikstudio", city:"Como", domain:"Demo Premium AI", url:"/meg/demos/beauty/premium/", img:"/meg/img/home/vetrina-beauty.jpg", desc:"Gesichts- und Körperbehandlungen mit Online-Buchung."},
+    {name:"Trattoria Bella", sector:"Restaurant", city:"Como", domain:"Demo Premium AI", url:"/meg/demos/restaurant/premium/", img:"/meg/img/home/vetrina-restaurant.jpg", desc:"Regionale Küche und Tischreservierung mit sofortiger Bestätigung."},
+    {name:"Barber Studio", sector:"Barbershop", city:"Como", domain:"Demo Premium AI", url:"/meg/demos/barber/premium/", img:"/meg/img/home/vetrina-barber.jpg", desc:"Schnitt und Bart nach Maß, Zeitfenster und schnelle Buchung."}
   ]
 };
 (function(){
@@ -1069,7 +1069,7 @@ window.MEG_VETRINA = {
   var cta   = real ? '' : '<a class="vt-cta" href="#richiesta">Bring dein Geschäft ins Schaufenster &rarr;</a>';
   var h =
     '<article class="vt-card">'
-    + '<a class="vt-shot" href="'+esc(feat.url)+'" target="_blank" rel="noopener">'
+    + '<a class="vt-shot" href="'+esc(feat.url)+'" target="_blank" rel="noopener" aria-label="'+esc(feat.name)+', '+(real?'Website öffnen':'Beispiel ansehen')+' (öffnet in einem neuen Tab)">'
     +   '<div class="vt-bar"><i></i><i></i><i></i><div class="vt-url">&#128274; '+esc(feat.domain||'')+'</div></div>'
     +   '<div class="vt-img" style="background-image:url(\''+esc(feat.img)+'\')"></div>'
     + '</a>'
@@ -1083,7 +1083,7 @@ window.MEG_VETRINA = {
     + '</div>'
     + '</article>';
   if(rest.length){
-    h += '<div class="vt-qlabel">In den nächsten Tagen</div><div class="vt-queue">';
+    h += '<div class="vt-qlabel">'+(real?'In den nächsten Tagen':'Weitere Beispiele')+'</div><div class="vt-queue">';
     rest.forEach(function(o){
       h += '<a class="vt-mini" href="'+esc(o.url)+'" target="_blank" rel="noopener">'
          +   '<div class="m-img" style="background-image:url(\''+esc(o.img)+'\')"></div>'
