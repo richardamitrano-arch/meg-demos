@@ -7,7 +7,7 @@
  const lang=['it','en','de'].includes(language)?language:'it';
  const path=lang==='it'?'/':'/'+lang+'/';
  const t=(it,en,de)=>({it,en,de})[lang];
- const sectors=['beauty','barber','restaurant','fitness','professional','automotive','retail','hotel','construction'];
+ const sectors=['beauty','barber','restaurant','fitness','professional','automotive','retail','hotel','construction','other'];
  const params=new URLSearchParams(location.search);
  const origin=params.get('meg_origin');
  get('meg_origin').value=['barber','restaurant','maps','demo','referral'].includes(origin)?origin:'home';
@@ -35,6 +35,15 @@
  }
  function render(){
    const market=country.value, pro=plan.value==='care_pro';
+   const service=get('custom_services');
+   if(service){
+     const other=get('sector').value==='Altro';
+     const row=service.closest('.field');
+     row.hidden=!other;
+     row.style.display=other?'':'none';
+     service.disabled=!other;
+     service.required=other;
+   }
    get('phone').placeholder=market==='CH'?'+41 …':market==='IT'?'+39 …':'+39 / +41';
    document.querySelectorAll('a[hreflang]').forEach(a=>{
      const u=new URL(a.href);
