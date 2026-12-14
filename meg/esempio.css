@@ -54,5 +54,5 @@ html body .nav#topnav a.nav-cta{padding:10px 14px;letter-spacing:.02em}
 .gallery-horizontal-strip .ed-card{flex:0 0 min(320px,100%)}.gallery-horizontal-strip:focus-visible{outline:3px solid #1e89ff;outline-offset:3px}
 
 /* Riserva l'indice laterale alle pagine con margine libero fuori dalla griglia da 1600 px. */
-@media(max-width:2047px),(max-height:719px){html body .scroll-indicator{display:none}}
+@media(max-width:2047px),(max-height:719px),(prefers-reduced-motion:reduce){html body .scroll-indicator{display:none}}
 html body:not(:has(#hero)) .scroll-indicator{display:none}
