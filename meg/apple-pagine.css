@@ -1,0 +1,64 @@
+/* MEG Web Studio · le due pagine dei servizi nello stile della prima pagina.
+   I colori arrivano già convertiti (vedi componi_apple.py). Qui stanno solo i ritocchi fatti a mano:
+   testata, menu, pulsanti e piè di pagina uguali a quelli della prima pagina. */
+:root{--mast:52px;--apple-blue:#0071e3;--apple-blue-h:#0077ed;--apple-ink:#1d1d1f;--apple-ease:cubic-bezier(.32,.72,0,1);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",system-ui,"Helvetica Neue",Helvetica,Arial,sans-serif}
+
+/* testata: trasparente sopra l'apertura scura, vetro chiaro appena si scorre, come nella prima pagina */
+.mast{transition:background-color .3s ease,color .3s ease,box-shadow .3s ease}
+.mast.fixed,.mast:has(details[open]){background:rgba(255,255,255,.8);color:var(--apple-ink);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px rgba(0,0,0,.1)}
+.mast .brand>svg{color:inherit;opacity:.7}
+.mast nav,.tools{font-size:13px;font-weight:400;letter-spacing:-.01em}
+.mast nav a{opacity:.82}
+.mast nav a:hover,.mast nav a[aria-current]{opacity:1}
+.mast.fixed nav a,.mast:has(details[open]) nav a,.mast.fixed nav a:hover,.mast.fixed nav [aria-current],.mast:has(details[open]) nav [aria-current]{color:var(--apple-ink)}
+.mast.fixed .mark i,.mast:has(details[open]) .mark i,footer .mark i{background:linear-gradient(180deg,#0071e3,#7a4ae0)}
+.mast.fixed .mark i:nth-child(2),.mast:has(details[open]) .mark i:nth-child(2),footer .mark i:nth-child(2){opacity:.8}
+.mast.fixed .mark i:last-child,.mast:has(details[open]) .mark i:last-child,footer .mark i:last-child{background:linear-gradient(180deg,#0071e3,#7a4ae0);opacity:.6}
+.mast .action.small,.mast.fixed .tools>.small{background:var(--apple-blue);color:#fff;min-height:34px;padding:6px 15px;font-size:13px;font-weight:400;letter-spacing:-.01em;gap:7px;box-shadow:none}
+.mast .action.small:hover{background:var(--apple-blue-h);box-shadow:none;transform:none}
+.mast .action.small:active{transform:scale(.97)}
+.mast .action.small svg{display:none}
+.langs>div,.more{background:#fff;color:var(--apple-ink);border:0;border-radius:18px;padding:7px;box-shadow:0 18px 40px -16px rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.12)}
+.langs a,.more a,.more button{border-radius:12px;color:inherit}
+.langs a:hover,.more a:hover,.more button:hover{background:rgba(0,0,0,.06)}
+.langs a[aria-current],.translations a[aria-current]{color:var(--apple-ink);font-weight:600}
+.more *{border-color:rgba(0,0,0,.1)}
+@media (prefers-reduced-motion:no-preference){.langs[open]>div,#mMenu[open] .more{animation:apple-pop .3s var(--apple-ease);transform-origin:100% 0}}
+@keyframes apple-pop{from{opacity:0;transform:scale(.92)}}
+
+/* pulsanti principali: il blu della prima pagina, senza aloni e senza salti */
+.action.primary{background:var(--apple-blue);color:#fff}
+.action.primary:hover{background:var(--apple-blue-h);box-shadow:none;transform:none}
+.action.primary:active,.btn:active{transform:scale(.97)}
+.action:not(.plain):hover svg,.btn:hover svg{transform:translateX(2px)}
+
+#offerta-web a:first-child{background:var(--apple-blue);color:#fff}
+#offerta-web a:first-child:hover{background:var(--apple-blue-h)}
+.btn{background:var(--apple-blue);color:#fff;border-color:transparent}
+.btn:hover{background:var(--apple-blue-h)}
+#care .btn{border-color:currentColor}
+.feat-card .btn{background:#fff;color:var(--apple-ink)}
+
+/* scelta del Paese: lo stesso interruttore della prima pagina */
+.market{background:#e8e8ed;border-color:transparent;padding:3px}
+.market button{color:var(--apple-ink);font-weight:400}
+.market button[aria-pressed=true]{background:#fff;color:var(--apple-ink);box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+
+/* piè di pagina chiaro, come nella prima pagina */
+footer.night{background:#f5f5f7;color:#6e6e73}
+footer.night .brand{color:var(--apple-ink)}
+footer.night a,footer.night button{color:#424245}
+footer.night a:hover,footer.night button:hover{color:var(--apple-ink)}
+footer .cookies-text{color:#6e6e73}
+footer .legal{border-top-color:rgba(0,0,0,.1);color:#6e6e73}
+footer .legal span:first-child,footer .legal a,footer .legal button{color:#424245}
+footer .meg-examples a{color:#0066cc;text-decoration-color:rgba(0,102,204,.35)}
+footer .meg-examples a:hover{color:#0066cc;text-decoration-color:currentColor}
+
+@media (prefers-reduced-transparency:reduce){
+  .mast.fixed,.mast:has(details[open]){background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){
+  .mast.fixed,.mast:has(details[open]),.langs>div,.more{background:#fff;box-shadow:0 0 0 1px #000}
+}
