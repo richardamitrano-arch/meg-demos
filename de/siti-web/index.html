@@ -89,8 +89,8 @@ if(location.hash==='#richiesta'){
   }
 }
 </script>
-<link rel="stylesheet" href="/meg/apple/studio.css?v=14">
-<link rel="stylesheet" href="/meg/apple/percorso.css?v=14">
+<link rel="stylesheet" href="/meg/apple/studio.css?v=15">
+<link rel="stylesheet" href="/meg/apple/percorso.css?v=15">
 <style>
 /* Demo istantanea: stato dopo l'invio del modulo */
 .dl{text-align:center;padding:30px 10px}
@@ -104,8 +104,8 @@ if(location.hash==='#richiesta'){
 .photo-note{color:var(--blue);font-size:12px}
 @media (prefers-reduced-motion: reduce){.dl-bar span{transition:none}}
 </style>
-<link rel="stylesheet" href="/meg/apple/servizi.css?v=14">
-<link rel="stylesheet" href="/meg/apple-pagine.css?v=14">
+<link rel="stylesheet" href="/meg/apple/servizi.css?v=15">
+<link rel="stylesheet" href="/meg/apple-pagine.css?v=15">
 </head>
 <body id="top" class="web-page">
 <a class="skip" href="#contenuto">Zum Inhalt</a>
@@ -262,28 +262,29 @@ if(location.hash==='#richiesta'){
  <a href="mailto:info@megwebstudio.com">info@megwebstudio.com<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  <button type="button" class="copy-mail" data-copied="Adresse kopiert" aria-live="polite">Adresse kopieren</button></dialog><dialog id="mestieri" aria-labelledby="meg-titolo"><div class="meg-options"><button class="meg-close" type="button" aria-label="Schließen">×</button><div class="meg-small">Kostenlose Simulation</div><h2 id="meg-titolo">Teste eine Website für deinen Betrieb.</h2><p>Wähle ein Premium-AI-Beispiel. Die Seiten sind auf Italienisch. Teste die Buchung auf Deutsch ohne persönliche Daten.</p><div class="meg-index"><a href="/meg/demos/beauty/premium/?prova=1">Beauty &amp; Kosmetik <span aria-hidden="true">↗</span></a><a href="/meg/demos/barber/premium/?prova=1">Barber &amp; Friseure <span aria-hidden="true">↗</span></a><a href="/meg/demos/restaurant/premium/?prova=1">Restaurants &amp; Bars <span aria-hidden="true">↗</span></a><a href="/meg/demos/fitness/premium/?prova=1">Fitness <span aria-hidden="true">↗</span></a><a href="/meg/demos/professional/premium/?prova=1">Kanzleien &amp; Praxen <span aria-hidden="true">↗</span></a><a href="/meg/demos/automotive/premium/?prova=1">Werkstätten &amp; Auto <span aria-hidden="true">↗</span></a><a href="/meg/demos/retail/premium/?prova=1">Läden &amp; Boutiquen <span aria-hidden="true">↗</span></a><a href="/meg/demos/hotel/premium/?prova=1">B&amp;B &amp; Hotels <span aria-hidden="true">↗</span></a><a href="/meg/demos/construction/premium/?prova=1">Bau &amp; Handwerk <span aria-hidden="true">↗</span></a></div><a class="meg-more" href="#demo">Standard und Premium AI vergleichen ›</a></div></dialog>
 <script>
-/* Currency follows the explicit request country; browser locale is only a hint. */
+/* I prezzi della pagina sono scritti in euro e diventano franchi quando il Paese è la Svizzera: quello scelto qui
+   oppure, finché nessuno sceglie, quello da cui ci si collega (meg/paese.js). Nel modulo il Paese lo scrive il titolare. */
 (function(){
 var P=[['199€','CHF 449'],['299€','CHF 549'],['149€','CHF 179'],['89€','CHF 109'],['49€','CHF 59']];
 var country=document.querySelector('select[name="country"]');
 if(!country)return;
+var root=document.documentElement,first=country.options[0],plain=first.textContent,hint=country.getAttribute('data-swiss-hint')||plain;
 var originals=[],walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),node;
 while(node=walker.nextNode()){
  if(/^(SCRIPT|STYLE|TEXTAREA)$/.test(node.parentNode.tagName))continue;
  if(P.some(function(pair){return node.nodeValue.indexOf(pair[0])>=0;}))originals.push([node,node.nodeValue]);
 }
 function renderPrices(){
- var swiss=country.value==='CH';
+ var from=root.getAttribute('data-paese'),market=country.value||from,swiss=market==='CH';
  originals.forEach(function(entry){var text=entry[1];if(swiss)P.forEach(function(pair){text=text.split(pair[0]).join(pair[1]);});entry[0].nodeValue=text;});
- document.documentElement.setAttribute('data-price-country',country.value||'unselected');
+ root.setAttribute('data-price-country',market||'unselected');
+ first.textContent=from==='CH'?hint:plain;
 }
-var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(_e){}
-var language=((navigator.languages&&navigator.languages.join(','))||navigator.language||'');
-if(!country.value&&(/Zurich|Bern|Geneva/i.test(tz)||/(de|fr|it|rm)-CH/i.test(language))){
- country.setAttribute('data-country-hint','CH');
- var hint=country.getAttribute('data-swiss-hint');if(hint)country.options[0].textContent=hint;
-}
-country.addEventListener('change',renderPrices);renderPrices();
+country.addEventListener('change',renderPrices);
+country.form.addEventListener('reset',function(){setTimeout(renderPrices,0);});
+document.addEventListener('meg:paese',renderPrices);
+window.addEventListener('pageshow',renderPrices);
+renderPrices();
 })();
 </script>
 <script>
@@ -644,8 +645,9 @@ window.MEG_VETRINA = {
   });
 })();
 </script>
-<script src="/meg/vetrina.js"></script>
+<script src="/meg/vetrina.js?v=15"></script>
 <script src="/meg/percorso.js"></script>
-<script src="/meg/studio.js?v=storie"></script>
+<script src="/meg/studio.js?v=15"></script>
 <script>(function(){var m=/[?&]paese=(IT|CH)(?:&|$)/.exec(location.search),c=document.querySelector('select[name="country"]');if(m&&c&&!c.value){c.value=m[1];c.dispatchEvent(new Event("change",{bubbles:true}))}})();</script>
+<script src="/meg/paese.js?v=15"></script>
 </body></html>

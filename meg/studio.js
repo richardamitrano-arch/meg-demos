@@ -268,13 +268,14 @@
  plate.setAttribute('aria-live','polite');
  const country=form.elements.country;
  function markets(){
-   all('[data-country]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.country===(country.value||'IT'))));
+   all('[data-country]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.country===(country.value||root.dataset.paese||'IT'))));
  }
  for(const b of all('[data-country]'))b.onclick=()=>{
    country.value=b.dataset.country;
    country.dispatchEvent(new Event('change',{bubbles:true}));
  };
  country.addEventListener('change',markets);
+ document.addEventListener('meg:paese',markets);
  form.addEventListener('reset',()=>setTimeout(markets,0));
  window.addEventListener('pageshow',markets);
  markets();

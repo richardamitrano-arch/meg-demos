@@ -92,7 +92,7 @@
    const ready=state.hour!==null;
    diary.textContent=ready?t('In agenda','Schedule','Kalender')+' · '+[service.choices[state.service],day.choices[state.day],hour.choices[state.hour]].map(b=>b.textContent).join(' · '):
      t('Scegli il servizio, il giorno e l’ora.','Choose a service, day and time.','Leistung, Tag und Uhrzeit wählen.');
-   const market=fields.country.value;
+   const market=fields.country.value||document.documentElement.dataset.paese;
    const it=(state.plan?299:199)+' €',ch='CHF '+(state.plan?549:449);
    const price=market==='IT'?it:market==='CH'?ch:'IT '+it+'  /  CH '+ch;
    info.textContent=price+' · '+t('una tantum','one time','einmalig')+'. '+(state.plan?

@@ -399,13 +399,15 @@
         a.setAttribute('href',u.pathname+u.search+u.hash);
       });
     };
-    [pIt,pCh].forEach(function(r){r.addEventListener('change',function(e){if(e.isTrusted){chosen=true}carry()})});
+    /* «click» e non «change»: anche chi conferma il Paese già segnato ha scelto. I prezzi secondo il collegamento sono in paese.js */
+    [pIt,pCh].forEach(function(r){r.addEventListener('click',function(e){if(e.isTrusted){chosen=true;carry()}})});
     var p0=params(), m=p0&&p0.get('paese');
     if(m==='CH'||m==='IT'){
       chosen=true;
       var r0=m==='CH'?pCh:pIt;
       r0.checked=true;
       r0.dispatchEvent(new w.Event('change',{bubbles:true}));
+      carry();
     }
   }
 
