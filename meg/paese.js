@@ -7,7 +7,7 @@
   'use strict';
   var d=document, w=window, root=d.documentElement;
   var it=d.getElementById('paese-it'), ch=d.getElementById('paese-ch');           // la prima pagina
-  if(!ch&&!d.querySelector('select[name="country"]')){return}                      // la pagina dei siti
+  if(!ch&&!d.querySelector('select[name="country"],.eur')){return}                 // la pagina dei siti; ristoranti e parrucchieri
   if(/[?&]paese=(IT|CH)(?:&|$)/.test(w.location.search)){return}
 
   var chosen=false, shown='';
