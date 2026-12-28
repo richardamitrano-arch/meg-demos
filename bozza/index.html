@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La tua bozza — MEG Web Studio</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+
+<style>
+html{color-scheme:light dark;background:#fff;color:#1d1d1f;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100svh;margin:0;display:grid;place-content:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center}
+h1{margin:0;font-size:clamp(32px,8vw,52px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}p{margin:0;font-size:19px;line-height:1.45;color:#6e6e73}h1+p{margin-top:14px}a{color:#0066cc}
+[hidden]{display:none!important}@media(prefers-color-scheme:dark){html{background:#000;color:#f5f5f7}p{color:#a1a1a6}a{color:#2997ff}}
+</style>
+</head><body>
+<main id="apro"><p>Apro la bozza…</p></main>
+<main id="niente" hidden><h1>Questa bozza non c’è.</h1><p>Controlla di aver aperto l’indirizzo intero, com’è nella nostra mail.<br><a href="/">Vai a MEG Web Studio</a></p></main>
+<noscript><p>Per aprire la bozza serve JavaScript. Rispondi alla nostra mail e te la mandiamo in fotografia.</p></noscript>
+<script>
+// Nelle mail c'è l'indirizzo del sito: /bozza/?nome-del-negozio-codice, e &no per non riceverne più. La bozza vera sta sul server di MEG.
+(function () {
+  var p = /^\?([a-z0-9][a-z0-9-]{9,60})(&no)?(?:&|$)/.exec(location.search);
+  if (p) location.replace('https://pay.megwebstudio.com/bozza/' + p[1] + '/' + (p[2] ? 'no' : ''));
+  else { document.getElementById('apro').hidden = true; document.getElementById('niente').hidden = false; }
+})();
+</script>
+</body></html>

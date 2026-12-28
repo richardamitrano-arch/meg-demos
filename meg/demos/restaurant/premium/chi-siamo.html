@@ -1,398 +1,734 @@
-<!doctype html>
-<html lang="it">
-<head>
-<meta name="robots" content="noindex">
-<meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trattoria Bella · Como · Ristorante / food · Chi siamo</title>
-<meta name="description" content="Piatti curati, ingredienti selezionati e un’esperienza semplice da prenotare.">
-<meta property="og:title" content="Trattoria Bella — Édition Premium">
-<meta property="og:description" content="Piatti curati, ingredienti selezionati e un’esperienza semplice da prenotare.">
-<meta property="og:type" content="website">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Lora:wght@300;400;500;600;700&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#1a0f0a;
-  --surface:#241612;
-  --ink:#fff5e6;
-  --muted:#b8a48f;
-  --accent:#e6752e;
-  --accent-soft:rgba(230,117,46,0.12);
-  --line:rgba(0,0,0,.08);
-  --line-dark:rgba(255,255,255,.10);
-}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-html,body{font-family:'Lora',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-weight:400}
+<!DOCTYPE html>
+
+<html lang="it"><head><meta content="noindex" name="robots"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+<title>Trattoria Bella · Trattoria a Como · Chi siamo</title>
+<meta content="Chi siamo: Trattoria Bella, a Como." name="description"/>
+<meta content="Trattoria Bella · Trattoria a Como · Chi siamo" property="og:title"/>
+<meta content="Chi siamo: Trattoria Bella, a Como." property="og:description"/>
+<meta content="website" property="og:type"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23ff6b4a%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2240%22%20fill%3D%22%232b0b12%22%3ET%3C/text%3E%3C/svg%3E" rel="icon"/>
+<meta content="#2b0b12" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Figtree:wght@400..700&amp;display=swap" rel="stylesheet"/>
+<style id="viva">:root{--notte:#2b0b12;--carta:#fdf4f0;--inchiostro:#2b0b12;--tinta:#ff6b4a;--su-tinta:#2b0b12;--tinta-carta:#b24b34;--tinta-notte:#ff6b4a;--piano:#664c50;--riga:#dbcfcc;--velo:#f2e8e5;--su-notte:#fff8f6;--piano-notte:#bfb6b8;--m-fondo:#311219;--m-via:#4b3036;--m-case:#5d444a;--m-acqua:#2d3549;--m-verde:#32241d;--insegna:'DM Serif Display',Georgia,serif;--testo:Figtree,-apple-system,'Segoe UI',Arial,sans-serif;--peso:400;--stringe:100%;--spazio:-0.01em;--alta:0.94;--caso:none}
+header{position:relative;z-index:61;background:#2b0b12}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bordo:20px;--larga:calc(100vw - 40px);--tondo:28px;--molla:cubic-bezier(.2,.8,.2,1)}
+html{-webkit-text-size-adjust:100%;background:var(--notte);scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.5 var(--testo);color:var(--inchiostro);background:var(--carta);-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.hero-photo img,.service-photo img,.ed-foto img,.foto-piccola img,.quadretto img{color:transparent}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
-::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px;border-radius:6px}
+.dentro{padding-inline:var(--bordo)}
+.insegna,.grande,.via,.accende,.service-name,.numero,.ed-title,.fondo-nome,.voci p,.vanti li,.passi h3,.faq-item h3,.detto,#care-promotion h2,#dove-siamo h2,#orari h2{font-family:var(--insegna);font-weight:var(--peso);font-stretch:var(--stringe);letter-spacing:var(--spazio);text-transform:var(--caso)}
+/* il Bodoni ha i fili sottilissimi: sul colore sparivano */
+.l-bodoni :is(.insegna,.grande,.via,.accende,.service-name,.numero,.ed-title){-webkit-text-stroke:.013em currentColor}
+.demo-banner{position:relative;z-index:3;padding:7px 16px;text-align:center;font-size:12px;line-height:1.35;color:var(--piano-notte);background:var(--notte)}
 
-.wrap{max-width:1600px;margin:0 auto;padding:0 48px}
-@media(max-width:900px){.wrap{padding:0 24px}}
+/* l'insegna */
+.apre{position:relative}
+.hero{position:sticky;top:0;height:100svh;min-height:560px;max-height:1200px;overflow:hidden;display:flex;align-items:flex-end;color:#fff;background:var(--notte)}
+.hero-photo,.hero-vie,.hero-tinta{position:absolute;inset:0}
+.con-vie{background:var(--m-fondo)}
+.hero-vie{top:-34%}
+.hero-vie::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--m-fondo) 4%,color-mix(in srgb,var(--m-fondo) 80%,transparent) 26%,transparent 52%)}
+/* scorrendo la foto cresce: senza il taglio spuntava una riga chiara sotto la sfumatura */
+.hero-photo{bottom:20%;overflow:hidden;isolation:isolate;background:var(--notte)}
+.hero-photo img{transform:scale(calc(1 + var(--p,0)*.12));transform-origin:50% 30%}
+/* dietro alle parole la foto si tinge del colore del negozio, fin dove arrivano (--testo, da pagina_viva.js): così si leggono anche su una parete bianca */
+.hero-photo::before{content:"";position:absolute;z-index:1;inset:auto 0 0;height:calc(var(--testo,64svh) - 25% + 130px);mix-blend-mode:multiply;--ombra:color-mix(in srgb,var(--notte) 66%,#fff);background:linear-gradient(to top,var(--ombra) calc(100% - 130px),color-mix(in srgb,var(--ombra) 46%,#fff) calc(100% - 62px),#fff)}
+.hero-photo::after{content:"";position:absolute;z-index:2;inset:0 0 -1px;background:linear-gradient(to top,var(--notte) 1%,color-mix(in srgb,var(--notte) 66%,transparent) 16%,color-mix(in srgb,var(--notte) 16%,transparent) 44%,transparent 62%)}
+.hero-testo{position:relative;width:100%;padding:0 var(--bordo) calc(122px + env(safe-area-inset-bottom));transform:translateY(calc(var(--p,0)*-60px));opacity:calc(1 - var(--p,0)*1.1)}
+.sola-insegna{color:var(--su-tinta);background:var(--tinta)}
+.hero-tinta::before{content:attr(data-iniziale);position:absolute;right:-.05em;top:-.12em;font-family:var(--insegna);font-weight:var(--peso);font-stretch:var(--stringe);font-size:min(124vw,86svh);line-height:1;color:color-mix(in srgb,var(--su-tinta) 9%,var(--tinta))}
+.mestiere{margin-bottom:14px;font-weight:600;font-size:15px}
+.insegna{font-size:min(15vw,96px);line-height:var(--alta);overflow-wrap:anywhere}
+@media(max-width:759px){.l-newsreader .mestiere{margin-bottom:24px}}
+.giro{display:block;margin-top:calc(var(--su,0)*1em);white-space:nowrap;letter-spacing:var(--spazio);font-size:min(calc(var(--larga)*.985/var(--l)),176px);line-height:var(--alta)}
+.insegna[style*="font-size"]:not([data-stretta]){white-space:normal!important}.insegna[style*="font-size"]:not([data-stretta]) .giro{font-size:inherit;white-space:normal}/* la misura l'ha chiesta il cliente */
+.pc{display:none}
+.hero:not(.con-vie,.sola-insegna) .hero-testo :is(.mestiere,.lead){text-shadow:0 0 20px var(--notte),0 1px 3px color-mix(in srgb,var(--notte) 50%,transparent)}
+.lead{max-width:30ch;margin-top:18px;font-size:19px;line-height:1.36;text-wrap:pretty}
+.js .giro,.js .mestiere,.js .hero .lead{animation:entra .9s var(--molla) both}
+.js .giro:nth-child(2){animation-delay:.07s}.js .giro:nth-child(3){animation-delay:.14s}.js .giro:nth-child(4){animation-delay:.21s}.js .hero .lead{animation-delay:.28s}
+@keyframes entra{from{opacity:0;transform:translateY(34px)}}
 
-/* Editorial type */
-.serif,h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:300;letter-spacing:-.03em;line-height:.95}
-.eyebrow{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
-.italic{font-style:italic;font-weight:300}
-.huge{font-size:clamp(80px,14vw,220px);line-height:.84;letter-spacing:-.055em;font-weight:300}
-.huge em{font-style:italic;font-weight:300}
-.big{font-size:clamp(48px,8vw,120px);line-height:.9;letter-spacing:-.04em;font-weight:300}
-.big em{font-style:italic}
-.med{font-size:clamp(28px,4vw,52px);line-height:1.05;letter-spacing:-.025em;font-weight:300}
+/* i tasti, sempre sotto il pollice */
+.barra{position:fixed;z-index:60;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;padding:6px;border-radius:999px;color:#fff;background:color-mix(in srgb,var(--notte) 86%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 14px 38px rgba(0,0,0,.3)}
+.barra a{display:flex;align-items:center;min-height:48px;padding:0 17px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .12s ease-out,background .2s}
+.barra a:active,.bottone:active{transform:scale(.96)}
+.barra .nav-cta{color:var(--su-tinta);background:var(--tinta)}
+.marca{position:fixed;z-index:60;top:18px;left:var(--bordo);display:none;align-items:center;min-height:52px;padding:0 20px;border-radius:999px;font-weight:700;font-size:17px;color:#fff;background:color-mix(in srgb,var(--notte) 86%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
 
-/* ─────── NAV ─────── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:24px 48px;
-  display:flex;align-items:center;justify-content:space-between;
-  background:linear-gradient(180deg,rgba(0,0,0,.50),rgba(0,0,0,0));
-  transition:background .3s,padding .3s}
-.nav.scrolled{background:var(--bg);border-bottom:1px solid var(--line);padding:18px 48px}
-.nav.scrolled,.nav.scrolled a,.nav.scrolled .nav-logo{color:var(--ink)}
-.nav,.nav a,.nav-logo{color:#fff}
-.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:400;letter-spacing:-.04em}
-.nav-logo em{font-style:italic;font-weight:300;color:var(--accent)}
-.nav-c{display:flex;align-items:center;gap:36px}
-.nav-c a{font-size:13px;font-weight:500;letter-spacing:.04em;position:relative;padding-bottom:3px;transition:color .2s}
-.nav-c a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:currentColor;transition:width .35s cubic-bezier(.22,1,.36,1)}
-.nav-c a:hover::after{width:100%}
-.nav-cta{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;
-  background:var(--accent);color:var(--bg)!important;font-size:13px;font-weight:600;letter-spacing:.02em;
-  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px var(--accent-soft)}
-@media(max-width:780px){.nav-c a:not(.nav-cta){display:none}.nav{padding:18px 24px}.nav.scrolled{padding:14px 24px}}
+/* il logo del cliente (site_logo.py): sta in alto a sinistra già sopra l'insegna */
+.marca.meg-logo-wide,.marca.meg-logo-mark{display:inline-flex;position:absolute;top:16px;min-height:0;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.meg-logo-box{background:var(--notte)}
+.viva .marca .meg-logo-box{padding:11px 16px;border-radius:18px}
+.marca.meg-logo-mark .meg-logo-name{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
-/* ─────── HERO CINEMATIC ─────── */
-.hero{position:relative;min-height:100vh;color:#fff;
-  display:flex;align-items:flex-end;overflow:hidden;background:#0a0a0a}
-.hero-bg{position:absolute;inset:0;z-index:0}
-.hero-bg img,.hero-bg .hero-svg{width:100%;height:100%;object-fit:cover;
-  filter:brightness(.55) contrast(1.05) saturate(.95)}
-.hero-bg::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,.20) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.65) 100%)}
-.hero-grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='.85'/></svg>")}
-.hero-inner{position:relative;z-index:2;padding:140px 0 80px;width:100%}
-.hero-top{display:flex;justify-content:space-between;align-items:flex-start;
-  margin-bottom:auto;padding-bottom:24vh;font-size:11px;letter-spacing:.28em;text-transform:uppercase;
-  color:rgba(255,255,255,.65)}
-.hero-top div{display:flex;flex-direction:column;gap:6px}
-.hero-top span:last-child{color:#fff;font-size:13px;letter-spacing:.18em;font-weight:500}
-.hero-h1{color:#fff;margin-bottom:34px}
-.hero-h1 em{color:var(--accent);font-style:italic;font-weight:300}
-.hero-sub{font-size:clamp(18px,1.6vw,22px);max-width:640px;color:rgba(255,255,255,.78);
-  font-weight:300;line-height:1.55;margin-bottom:48px}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.hero-ctas .btn-line{margin-left:16px;font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.65);
-  text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
-.hero-ctas .btn-line::before{content:'';width:32px;height:1px;background:rgba(255,255,255,.4)}
-.hero-scroll{position:absolute;left:48px;bottom:32px;z-index:2;
-  font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.55);
-  display:flex;align-items:center;gap:12px;animation:scrollPulse 2.5s ease-in-out infinite}
-.hero-scroll::after{content:'';width:1px;height:42px;background:rgba(255,255,255,.4);transform-origin:top}
-@keyframes scrollPulse{0%,100%{opacity:.55}50%{opacity:.95}}
+/* la frase */
+.frase{position:relative;z-index:2;margin-top:calc(-1*var(--tondo));padding:116px 0 124px;background:var(--carta);border-radius:var(--tondo) var(--tondo) 0 0}
+.accende{font-size:clamp(35px,9.9vw,92px);line-height:1.06;text-wrap:pretty}
+.accende.lunga{font-size:clamp(28px,7.4vw,64px);line-height:1.12}
+.seguito{margin-top:34px;max-width:36em;color:var(--piano);font-size:18px;line-height:1.6}
+.seguito p+p{margin-top:1em}
+.accende .p{opacity:.16;transition:opacity .45s ease-out}
+.accende .p.si{opacity:1}
 
-/* Premium pill button — magnetic */
-.btn-prem{display:inline-flex;align-items:center;gap:14px;
-  padding:18px 32px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.02em;
-  background:var(--accent);color:var(--bg);border:none;cursor:pointer;
-  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s,background .2s;
-  position:relative;overflow:hidden;font-family:inherit}
-.btn-prem::after{content:'→';font-size:18px;font-weight:400;transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.btn-prem:hover{transform:translateY(-3px);box-shadow:0 18px 50px var(--accent-soft)}
-.btn-prem:hover::after{transform:translateX(6px)}
-.btn-prem-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.32)}
-.btn-prem-ghost:hover{background:rgba(255,255,255,.05);border-color:#fff}
+/* che cosa si fa */
+.servizi{position:relative;z-index:2;padding:8px 0 104px;background:var(--carta)}
+.grande{font-size:min(clamp(44px,14.4vw,136px),calc(var(--larga)*.98/var(--l,1)));line-height:.96;text-wrap:balance}
+.servizi .grande{margin-bottom:34px}
+.a-righe .service-row{padding:22px 0 24px;border-top:1px solid var(--riga)}
+.a-righe .service-row:last-child{border-bottom:1px solid var(--riga)}
+.service-testa{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.service-row{container-type:inline-size}
+.service-name{flex:1 1 0;min-width:min-content;font-size:clamp(29px,7.9vw,54px);line-height:1.04;text-wrap:balance}
+@supports(width:1cqi){.service-name{font-size:min(clamp(29px,7.9vw,54px),calc(98cqi/var(--l,1)))}}
+.service-price{flex:none;font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.service-price:empty{display:none}
+.service-desc{max-width:40ch;margin-top:7px;color:var(--piano);text-wrap:pretty}
+.a-schede .dentro{padding:0}
+.a-schede .grande{padding-inline:var(--bordo)}
+.a-schede .elenco{display:flex;gap:12px;padding:0 var(--bordo);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:var(--bordo);scrollbar-width:none}
+.a-schede .elenco::-webkit-scrollbar{display:none}
+.a-schede .service-row{position:relative;isolation:isolate;flex:0 0 79vw;display:flex;flex-direction:column;justify-content:flex-end;aspect-ratio:3/4.15;padding:22px;border-radius:26px;overflow:hidden;scroll-snap-align:start;color:#fff;background:var(--notte)}
+.a-schede .service-photo{position:absolute;inset:0;z-index:-1}
+.a-schede .service-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--notte) 94%,transparent),color-mix(in srgb,var(--notte) 62%,transparent) 30%,transparent 62%)}
+.a-schede .service-desc{color:inherit}
+.a-schede [data-iniziale]{color:var(--su-tinta);background:var(--tinta)}
+.a-schede [data-iniziale]::before{content:attr(data-iniziale);position:absolute;z-index:-1;right:-.03em;top:-.08em;font-family:var(--insegna);font-weight:var(--peso);font-stretch:var(--stringe);font-size:min(94vw,440px);line-height:1;color:color-mix(in srgb,var(--su-tinta) 9%,var(--tinta))}
+.a-schede .service-testa{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:5px}
+.a-schede .service-name{flex:none;min-width:0;max-width:100%}
+.nota{margin-top:26px;font-size:15px;color:var(--piano)}
+.a-schede .nota{padding-inline:var(--bordo)}
 
-/* ─────── SECTIONS ─────── */
-section{padding:140px 0;position:relative}
-@media(max-width:780px){section{padding:80px 0}}
-.section-num{font-family:'Playfair Display',serif;font-size:14px;font-weight:400;color:var(--muted);margin-bottom:48px;
-  display:flex;align-items:center;gap:18px}
-.section-num::after{content:'';flex:1;height:1px;background:var(--line)}
-.section-num em{font-style:italic;color:var(--ink)}
+/* le fotografie: un mazzo che si impila */
+.foto{position:relative;z-index:2;padding:14px 12px 28px;background:var(--notte);border-radius:var(--tondo) var(--tondo) 0 0}
+.mazzo{display:grid;gap:14px}
+.fila-foto{display:flex;gap:12px;margin:14px -12px 0;padding:0 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:12px;scrollbar-width:none}
+.fila-foto::-webkit-scrollbar{display:none}
+.foto-piccola,.quadretto{background:color-mix(in srgb,currentColor 9%,transparent)}
+.foto-piccola{position:relative;flex:0 0 72vw;aspect-ratio:3/4;border-radius:22px;overflow:hidden;scroll-snap-align:start}
+.didascalia{position:absolute;inset:auto 0 0;padding:70px 20px 20px;color:#fff;font-weight:600;background:linear-gradient(to top,color-mix(in srgb,var(--notte) 88%,transparent),transparent)}
+.carta-foto{position:sticky;top:calc(14px + var(--n)*12px);height:84svh;min-height:460px;border-radius:24px;overflow:hidden;background:var(--notte);box-shadow:0 -14px 40px rgba(0,0,0,.34)}
+.ed-foto{position:absolute;inset:0}
+.carta-foto .ed-title{position:absolute;inset:26px 20px auto;color:#fff;font-size:clamp(44px,12.4vw,112px);line-height:.97;text-wrap:balance}
+.carta-foto:has(.ed-title) .ed-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,color-mix(in srgb,var(--notte) 82%,transparent),color-mix(in srgb,var(--notte) 44%,transparent) 30%,transparent 58%)}
 
-/* ─────── MANIFESTO ─────── */
-.manifesto{background:var(--surface);padding:160px 0}
-.manifesto-quote{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,84px);
-  line-height:1.05;letter-spacing:-.03em;font-weight:300;max-width:1100px}
-.manifesto-quote em{font-style:italic;color:var(--accent)}
-.manifesto-attr{margin-top:48px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+/* la via */
+.dove{position:relative;z-index:2;color:var(--su-notte);background:var(--m-fondo);overflow:hidden}
+.mappa{position:relative;height:108vw;max-height:620px;overflow:hidden}
+.mappa::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--m-fondo),transparent 30%)}
+.vie{position:absolute;inset:0;width:100%;height:100%}
+.vicina .vie{transform:scale(1.75)}
+.v-via,.v-rotaia,.v-fiume{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.v-via{stroke:var(--m-via)}.v-rotaia{stroke:var(--m-via);stroke-width:5;stroke-dasharray:14 8}
+.v-case{fill:var(--m-case)}.v-mia{fill:var(--tinta)}
+.v-acqua{fill:var(--m-acqua)}.v-fiume{stroke:var(--m-acqua);stroke-width:18}.v-verde{fill:var(--m-verde)}
+.spillo{position:absolute;z-index:1;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:var(--tinta);box-shadow:0 0 0 4px var(--m-fondo),0 0 0 7px var(--tinta)}
+.spillo::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--tinta)}
+.js .visto .spillo::after{animation:onda 1.5s ease-out .9s 2 both}
+@keyframes onda{to{transform:scale(4.6);opacity:0}}
+.osm{position:absolute;z-index:1;right:12px;top:12px;padding:4px 9px;border-radius:999px;font-size:12px;color:var(--piano-notte);background:color-mix(in srgb,var(--m-fondo) 78%,transparent)}
+.dove-carta{position:relative;padding:92px var(--bordo) 108px}
+.con-mappa .dove-carta{padding-top:14px}
+.etichetta{margin-bottom:12px;font-weight:600;color:var(--tinta-notte)}
+.via{font-size:min(clamp(38px,12.4vw,104px),calc(var(--larga)*.98/var(--l,1)));line-height:.98;text-wrap:balance;overflow-wrap:break-word}
+.paese{display:block;opacity:.62}
+.adesso{margin-top:28px;font-weight:600;font-size:19px}
+.adesso[hidden]{display:none}
+.adesso::before{content:"";display:inline-block;width:11px;height:11px;margin-right:10px;border-radius:50%;background:var(--piano-notte)}
+.adesso.si::before{background:#3ddc84}
+.ore{margin-top:20px}
+.ore>div{display:flex;justify-content:space-between;gap:14px;padding:13px 0;font-size:16.5px;border-top:1px solid rgba(255,255,255,.16);color:var(--piano-notte)}
+.ore>div:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.ore dt,.ore span{white-space:nowrap}
+.ore span+span::before{content:"· "}
+.ore dd{text-align:right;font-variant-numeric:tabular-nums}
+.ore .oggi{color:#fff;font-weight:600}
+.contact-cell{margin-top:28px}
+.contact-cell-lab{display:block;margin-bottom:4px;color:var(--piano-notte)}
+.contact-cell-val{display:block;font-size:19px}
+.scritti{line-height:1.6}
+.scritti .fascia{white-space:nowrap}
+.scritti .adesso{margin:8px 0 12px}
+.bottone{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;font-weight:600;font-size:18px;box-shadow:inset 0 0 0 1.5px currentColor;transition:transform .12s ease-out}
+.dove .bottone{margin-top:32px;color:var(--su-tinta);background:var(--tinta);box-shadow:none}
 
-/* ─────── STATS BAND ─────── */
-.stats-band-prem{padding:60px 0;background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stats-band-prem .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.stat-prem{padding:8px 0}
-.stat-prem-value{font-family:'Playfair Display',serif;font-size:clamp(50px,7vw,96px);font-weight:300;color:var(--accent);
-  line-height:1;letter-spacing:-.04em;display:block}
-.stat-prem-label{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:12px;display:block}
-@media(max-width:780px){.stats-band-prem .wrap{grid-template-columns:1fr 1fr;gap:32px 24px}}
+/* le cose sue in più */
+.offerta,.voci,.vanti,.passi,.domande{position:relative;z-index:2;padding:92px 0 100px;background:var(--carta)}
+.offerta{color:var(--su-tinta);background:var(--tinta)}
+.offerta .grande{margin:0;font:600 17px/1.4 var(--testo);letter-spacing:0;text-transform:none}
+.offerta .detto{max-width:15em;margin-top:16px;font-size:max(21px,calc(var(--q,1)*clamp(42px,11.4vw,116px)));line-height:calc(1.34 - .36*var(--q,1));text-wrap:balance}
+.vanti{padding:64px 0 92px}
+.frase+.vanti{padding-top:0}
+.vanti ul{margin:0;padding-block:0;list-style:none}
+.vanti li{padding:18px 0;border-top:1px solid var(--riga);font-size:clamp(25px,6.7vw,44px);line-height:1.1}
+.vanti li:last-child{border-bottom:1px solid var(--riga)}
+.vanti b{font-weight:inherit;color:var(--tinta-carta)}
+.voci{color:var(--su-notte);background:var(--notte)}
+.review{margin:44px 0 0;padding:0}
+.review p{font-size:clamp(28px,7.3vw,54px);line-height:1.12;text-wrap:pretty}
+.stars{margin-bottom:12px;color:var(--tinta-notte);letter-spacing:.12em}
+.review cite{display:block;margin-top:14px;font-style:normal;color:var(--piano-notte)}
+.passi ol{margin:30px 0 0;padding:0;list-style:none}
+.passi li,.faq-item{padding:22px 0 24px;border-top:1px solid var(--riga)}
+.passi h3,.faq-item h3{margin:0;font-size:clamp(26px,7vw,44px);line-height:1.08;text-wrap:balance}
+.passi li p,.faq-item p{margin-top:8px;max-width:40ch;color:var(--piano)}
+.domande .elenco{margin-top:30px}
+.passi+.domande,.servizi+.passi,.servizi+.domande,.vanti+.passi,.vanti+.domande{padding-top:0}
+#care-promotion,#orari,#dove-siamo{position:relative;z-index:2;text-align:left!important;padding:84px var(--bordo)!important;background:var(--carta)}
+#care-promotion{color:var(--su-tinta);background:var(--tinta)}
+#care-promotion h2,#orari h2,#dove-siamo h2{margin:0 0 16px!important;font-size:clamp(44px,12.4vw,96px)!important;line-height:1}
+#care-promotion p,#orari p,#dove-siamo p{max-width:34em!important;margin:4px 0!important;font-size:20px!important}
 
-/* ─────── SERVICES — per-row signature image ─────── */
-.svc-prem{display:flex;flex-direction:column}
-.svc-row{display:grid;grid-template-columns:80px 1.1fr 1fr 220px;gap:48px;
-  padding:48px 0;border-top:1px solid var(--line);align-items:center;
-  transition:padding-left .35s cubic-bezier(.22,1,.36,1)}
-.svc-row:last-child{border-bottom:1px solid var(--line)}
-.svc-row:hover{padding-left:24px}
-.svc-num{font-family:'Playfair Display',serif;font-size:14px;font-weight:400;color:var(--accent);letter-spacing:.06em}
-.svc-text h3{font-size:clamp(28px,3vw,40px);margin-bottom:14px;line-height:1.0}
-.svc-text h3 em{font-style:italic;color:var(--accent)}
-.svc-text p{font-size:15.5px;color:var(--muted);line-height:1.65;max-width:520px}
-.svc-price{font-family:'Playfair Display',serif;font-size:22px;color:var(--ink);font-weight:300;letter-spacing:-.01em}
-.svc-photo{aspect-ratio:4/3;border-radius:0;overflow:hidden;background:var(--accent-soft);
-  position:relative}
-.svc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.svc-row:hover .svc-photo img{transform:scale(1.06)}
-@media(max-width:980px){
-  .svc-row{grid-template-columns:1fr;gap:24px;padding:36px 0}
-  .svc-num{order:0}.svc-photo{order:1;aspect-ratio:16/10}.svc-text{order:2}.svc-price{order:3}
+/* il numero */
+.saluto{position:relative;z-index:2;padding:104px 0 112px;color:var(--su-tinta);background:var(--tinta)}
+.numero{display:block;margin-top:34px;font-size:min(calc(var(--larga)*.98/var(--l)),190px);line-height:1;white-space:nowrap}
+.saluto .azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.bottone.pieno{color:var(--tinta);background:var(--su-tinta);box-shadow:none}
+.fondo{position:relative;z-index:2;padding:52px 0 calc(116px + env(safe-area-inset-bottom));color:var(--piano-notte);background:var(--notte)}
+.fondo-nome{margin-bottom:22px;font-size:32px;line-height:1.05;color:#fff}
+.recapiti{display:grid;gap:14px}
+.recapiti span{display:block;font-size:14px}
+.recapiti a{color:#fff;font-size:18px;overflow-wrap:anywhere}
+.fondo-riga{margin-top:30px;font-size:14px}
+.fondo-firma{font-size:14px}
+.fondo-privacy{display:inline-block;padding:12px 0;color:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+
+/* si muove quello che arriva */
+.js .sale,.js .a-righe .service-row,.js .dove-carta>*{opacity:0;transform:translateY(30px);transition:opacity .7s ease-out,transform .9s var(--molla)}
+.js .visto.sale,.js .a-righe .service-row.visto,.js .dove-carta.visto>*{opacity:1;transform:none}
+.js .dove-carta.visto>:nth-child(2){transition-delay:.06s}.js .dove-carta.visto>:nth-child(n+3){transition-delay:.14s}
+.js .vie .v-via{stroke-dasharray:1;stroke-dashoffset:1}
+.js .vie .v-case,.js .vie .v-mia{opacity:0}
+.js .visto .vie .v-via{animation:traccia 2.2s ease-in-out forwards}
+.js .visto .vie .v-case{opacity:1;transition:opacity 1.2s ease-out .7s}
+.js .visto .vie .v-mia{opacity:1;transition:opacity .5s ease-out 1.3s}
+@keyframes traccia{to{stroke-dashoffset:0}}
+
+@media(max-width:350px){.barra a{padding:0 11px;font-size:15px}}
+
+@media(min-width:760px){
+.hero-photo{bottom:0}
+.hero-photo::before{height:calc(var(--testo,52svh) + 130px)}
+.hero-photo::after{background:linear-gradient(to top,var(--notte) 3%,color-mix(in srgb,var(--notte) 72%,transparent) 24%,color-mix(in srgb,var(--notte) 14%,transparent) 54%,transparent 72%)}
+.hero-vie{inset:-15% 0 0 24%}
+.hero-vie::after{background:linear-gradient(to right,var(--m-fondo) 1%,transparent 34%),linear-gradient(to top,var(--m-fondo) 2%,color-mix(in srgb,var(--m-fondo) 72%,transparent) 26%,transparent 56%)}
+:root{--bordo:clamp(32px,4.6vw,84px);--larga:calc(min(100vw,1680px) - 2*var(--bordo));--tondo:40px;--colonna:calc((var(--larga) - 6vw)*5/12)}
+.dentro,.hero-testo{max-width:1680px;margin-inline:auto}
+.pc{display:inline}
+.giro{display:inline;font-size:inherit}
+.insegna{font-size:min(calc(var(--larga)*.98/var(--d)),calc(40svh - 11svh*var(--n,1)),calc(370px - 85px*var(--n,1)));white-space:nowrap}
+.hero{min-height:620px}
+.hero-testo{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 40px;padding-bottom:72px}
+.hero-testo .insegna{grid-column:1/-1;grid-row:2}
+.mestiere{margin:0;font-size:18px;grid-row:1;align-self:start}
+.hero-testo .lead{grid-row:1;grid-column:2;margin:0 0 34px;font-size:clamp(20px,1.7vw,27px);max-width:25ch}
+.barra{left:auto;right:var(--bordo);bottom:auto;top:18px;transform:none}
+.barra a{padding:0 20px}
+.marca{display:block;min-height:62px;line-height:62px;padding:0 22px;max-width:calc(var(--accanto,42vw) - var(--bordo));overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(-14px);transition:opacity .35s,transform .5s var(--molla)}
+.oltre .marca,.marca.meg-logo-wide,.marca.meg-logo-mark{opacity:1;pointer-events:auto;transform:none}
+.marca.meg-logo-wide,.marca.meg-logo-mark{position:fixed;top:18px;max-width:none;overflow:visible;line-height:normal}
+.viva .marca .meg-logo-box{display:flex;align-items:center;min-height:62px;padding:8px 22px;border-radius:31px}
+.frase{padding:190px 0 200px}
+.accende{max-width:17em}
+.servizi{padding:20px 0 170px}
+.a-righe .dentro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw}
+.a-righe .grande{position:sticky;top:120px;align-self:start;font-size:min(clamp(40px,7.4vw,136px),calc(var(--colonna)*.98/var(--l,1)))}
+.a-righe .service-row{padding:32px 0 34px}
+.service-desc{font-size:20px}
+.service-price{font-size:22px}
+.a-schede .elenco{flex-wrap:wrap;gap:16px;overflow:visible}
+.a-schede .service-row{flex:1 1 calc(50% - 9px);aspect-ratio:auto;height:clamp(390px,46vw,470px);padding:28px}
+.a-schede .service-photo img{transition:transform 1.1s var(--molla)}
+.a-schede .service-row:hover .service-photo img{transform:scale(1.05)}
+.foto{padding:20px 20px 56px}
+.mazzo{gap:20px}
+.fila-foto{gap:20px;margin:20px -20px 0;padding:0 20px;scroll-padding:20px}
+.foto-piccola{flex:1 0 clamp(300px,28vw,420px);aspect-ratio:auto;height:min(76svh,680px,56vw);border-radius:28px}
+.didascalia{padding:90px 28px 26px;font-size:19px}
+.carta-foto{top:calc(20px + var(--n)*18px);height:88svh;border-radius:34px}
+.carta-foto .ed-title{inset:92px clamp(28px,4vw,72px) auto;max-width:9em}
+.con-mappa{min-height:min(100svh,940px);display:flex;align-items:center}
+.mappa{position:absolute;inset:0 0 0 30%;height:auto;max-height:none}
+.mappa::after{background:linear-gradient(to right,var(--m-fondo),transparent 46%)}
+.dove-carta,.con-mappa .dove-carta{width:100%;max-width:1680px;margin-inline:auto;padding-block:120px}
+.dove-carta>*{max-width:min(46vw,680px)}
+.via{font-size:min(clamp(48px,5.8vw,92px),calc(min(46vw,680px)*.98/var(--l,1)))}
+.dove:not(.con-mappa) .dove-carta{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:6vw;align-items:start}
+.dove:not(.con-mappa) .dove-carta>*{grid-column:1;max-width:none}
+.dove:not(.con-mappa) .via{font-size:min(clamp(48px,7.6vw,140px),calc((min(var(--larga),1580px) - 6vw)*.57/var(--l,1)))}
+.dove:not(.con-mappa) .via~.contact-cell{grid-column:2;grid-row:2;margin-top:8px}
+.dove:not(.con-mappa) .dove-carta:not(:has(.contact-cell)) .via{grid-column:1/-1;font-size:min(clamp(48px,7.6vw,140px),calc(min(var(--larga),1580px)*.98/var(--l,1)))}
+.dove:not(.con-mappa) .bottone{justify-self:start}
+.osm{top:auto;bottom:14px}
+.dove:not(.con-mappa) .contact-cell~.bottone{grid-column:2}
+.saluto{padding:170px 0 180px}
+.numero{margin-top:44px}
+.fondo{padding:72px 0 64px}
+.recapiti{display:flex;flex-wrap:wrap;gap:20px 64px}
+.offerta,.voci,.passi,.domande{padding:160px 0 170px}
+.vanti{padding:120px 0 170px}
+.seguito{margin-top:56px;font-size:21px}
+.passi .dentro,.domande .dentro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw}
+.passi .grande,.domande .grande{position:sticky;top:120px;align-self:start;font-size:min(clamp(40px,7.4vw,136px),calc(var(--colonna)*.98/var(--l,1)))}
+.passi ol,.domande .elenco{margin:0}
+.passi li,.faq-item{padding:32px 0 34px}
+.passi li p,.faq-item p{font-size:20px}
+.voci .dentro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:70px 6vw}
+.voci .grande{grid-column:1/-1}
+.review{margin:0}
+.review p{font-size:clamp(30px,2.9vw,50px)}
+.nota{grid-column:2;font-size:16px}
 }
+@media(min-width:1000px){
+.a-schede .service-row{flex-basis:calc((100% - 33px)/3);height:clamp(400px,32vw,560px)}
+.a-schede .service-row:first-child:nth-last-child(4),.a-schede .service-row:first-child:nth-last-child(4)~.service-row{flex-basis:calc(50% - 9px)}
+}
+@media(min-width:1360px){.a-schede .service-row:first-child:nth-last-child(4),.a-schede .service-row:first-child:nth-last-child(4)~.service-row{flex-basis:calc((100% - 49px)/4)}}
+@media(min-width:760px) and (max-height:520px){.hero{min-height:360px}.hero-testo{padding-bottom:34px}.hero-testo .lead{margin-bottom:14px}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.js .giro,.js .mestiere,.js .hero .lead,.js .visto .spillo::after,.js .visto .vie .v-via{animation:none}
+.js .sale,.js .a-righe .service-row,.js .dove-carta>*,.js .vie .v-case,.js .vie .v-mia,.accende .p{opacity:1;transform:none;transition:none}
+.js .vie .v-via{stroke-dasharray:none}
+.hero-photo img,.hero-testo{transform:none;opacity:1}
+}
+@media(prefers-reduced-transparency:reduce){.barra,.marca{background:var(--notte);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-/* ─────── PROCESS TIMELINE ─────── */
-.process{background:var(--surface)}
-.process-grid{margin-inline:max(48px,calc((100% - 1600px)/2 + 48px));display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.process-step{background:var(--surface);padding:56px 36px;position:relative;min-height:280px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  transition:background .3s}
-.process-step:hover{background:var(--bg)}
-.process-step-num{font-family:'Playfair Display',serif;font-size:64px;font-weight:300;color:var(--accent);
-  line-height:1;letter-spacing:-.04em;margin-bottom:24px}
-.process-step h3{font-size:22px;margin-bottom:14px;line-height:1.1;font-weight:400}
-.process-step p{font-size:14.5px;color:var(--muted);line-height:1.6}
-@media(max-width:780px){.process-grid{grid-template-columns:1fr;gap:1px}}
+/* ---------------------------------------------------------------- quattro pagine (Premium) */
+@view-transition{navigation:auto}
+.quattro .quadro{position:absolute;inset:0;overflow:hidden;background:var(--notte);view-transition-name:quadro}
+.quattro .barra{view-transition-name:barra}
+.quattro .hero{--sopra:#fff;background:var(--carta)}
+.quattro .hero.sola-insegna{--sopra:var(--su-tinta)}
+.quattro .hero-tinta{background:var(--tinta)}
+.quattro .hero-vie{background:var(--m-fondo)}
 
-/* ─────── GALLERY EDITORIAL ─────── */
-.gallery-prem{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;grid-auto-rows:160px}
-.gallery-prem .gp-card{position:relative;overflow:hidden;background:var(--accent-soft)}
-.gallery-prem .gp-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
-.gallery-prem .gp-card:hover img{transform:scale(1.07)}
-.gallery-prem .gp-card:nth-child(1){grid-column:span 8;grid-row:span 2}
-.gallery-prem .gp-card:nth-child(2){grid-column:span 4;grid-row:span 1}
-.gallery-prem .gp-card:nth-child(3){grid-column:span 4;grid-row:span 1}
-.gallery-prem .gp-card:nth-child(4){grid-column:span 4;grid-row:span 1}
-.gallery-prem .gp-card:nth-child(5){grid-column:span 4;grid-row:span 1}
-.gallery-prem .gp-card:nth-child(6){grid-column:span 4;grid-row:span 1}
-.gp-card-label{position:absolute;bottom:18px;left:18px;color:#fff;
-  font-size:10px;letter-spacing:.22em;text-transform:uppercase;
-  background:rgba(0,0,0,.55);padding:6px 12px;backdrop-filter:blur(8px)}
-@media(max-width:980px){.gallery-prem{grid-template-columns:1fr 1fr;grid-auto-rows:200px}.gallery-prem .gp-card{grid-column:span 1!important;grid-row:span 1!important}}
+/* la fotografia si ritira, il nome resta scritto sulla carta */
+.js .quattro .apre{height:164svh}
+.quattro .hero-testo{transform:none;opacity:1;color:var(--sopra)}
+.quattro .apre .quadro{clip-path:inset(calc(var(--q,0)*var(--su,12px)) calc(var(--q,0)*var(--lato,12px)) calc(var(--q,0)*var(--giu,50%)) round calc(var(--q,0)*28px))}
+.quattro .hero:not(.con-vie,.sola-insegna) .hero-testo :is(.mestiere,.lead){--o:clamp(0%,calc(100% - var(--q,0)*300%),100%);text-shadow:0 0 20px color-mix(in srgb,var(--notte) var(--o),transparent)}
+.quattro .apre .hero-photo img{transform:scale(calc(1 + var(--q,0)*.14))}
+/* Safari sul telefono colora le sue barre con lo sfondo di quello che ci arriva: finché la foto è intera è il buio della foto, poi la carta */
+.quattro .apre .hero:not(.ritira){background:var(--notte)}
+.quattro .apre .hero.con-vie:not(.ritira){background:var(--m-fondo)}
+.quattro .apre .hero.sola-insegna:not(.ritira){background:var(--tinta)}
+.quattro.prima:has(.apre .hero:not(.ritira)){background:var(--notte)}
+.quattro.prima:not(:has(.demo-banner)):has(.apre .hero.sola-insegna:not(.ritira)){background:var(--tinta)}
+.quattro.su-scuro{background:var(--m-fondo)}
+.quattro .ritira .hero-testo>*{color:transparent;-webkit-text-fill-color:transparent;background:linear-gradient(to bottom,var(--sopra) var(--t,0px),var(--inchiostro) var(--t,0px));-webkit-background-clip:text;background-clip:text}
+.quattro .hero-testo .insegna{margin:-22px 0 -40px;padding:22px 0 40px}
+.js .quattro .giro{animation:none}
+.js .quattro .hero-testo .insegna{animation:entra .9s var(--molla) .07s both}
+.quattro .apre+.frase{margin-top:0;padding-top:72px;border-radius:0}
 
-/* ─────── TESTIMONIALS magazine ─────── */
-.testimonial-prem{background:var(--surface);padding:160px 0}
-.testimonial-prem .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.testi-card{padding:0}
-.testi-stars{color:var(--accent);font-size:14px;letter-spacing:4px;margin-bottom:24px}
-.testi-quote{font-family:'Playfair Display',serif;font-size:22px;line-height:1.4;letter-spacing:-.01em;
-  font-weight:300;margin-bottom:32px;color:var(--ink)}
-.testi-quote em{font-style:italic}
-.testi-attr{font-size:13px;letter-spacing:.04em;color:var(--muted);font-weight:500}
-.testi-attr strong{color:var(--ink);font-weight:600}
-@media(max-width:980px){.testimonial-prem .wrap{grid-template-columns:1fr;gap:64px}}
+/* le pagine interne si aprono con la carta già al suo posto */
+.quattro .testata{position:relative;display:block;height:auto;min-height:0;max-height:none;overflow:visible;padding-top:12px;color:var(--inchiostro)}
+.quattro .testata .quadro{position:relative;inset:auto;height:46svh;min-height:280px;margin:0 12px;border-radius:28px;background:var(--notte)}
+.quattro .testata .hero-photo{bottom:0}
+.quattro .testata .hero-photo::before,.quattro .testata .hero-photo::after{display:none}
+.titolo-pagina{padding:34px 0 26px;font-size:min(clamp(58px,19vw,210px),calc(var(--larga)*.98/var(--l,1)))}
+.testata+.frase{margin-top:0;padding-top:34px;border-radius:0}
+.testata+.servizi{padding-top:14px}
+.interna .marca{position:absolute;display:block;top:32px;left:32px;max-width:calc(100vw - 64px);overflow-wrap:anywhere;min-height:0;padding:0;font-size:18px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.interna:not(.su-scuro):has(.sola-insegna) .marca:not(.meg-logo-wide,.meg-logo-mark){color:var(--su-tinta)}
+.interna .marca.meg-logo-wide,.interna .marca.meg-logo-mark{top:28px;left:28px}
+/* sopra una fotografia il nome sta nella sua targhetta, come il menu: si legge su qualunque foto, e la foto resta pulita */
+.interna:has(.testata.con-foto) .marca:not(.meg-logo-wide,.meg-logo-mark){top:24px;left:24px;max-width:calc(100vw - 48px);padding:11px 18px;border-radius:23px;font-size:16px;line-height:1.35;background:color-mix(in srgb,var(--notte) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+.su-scuro .marca{top:24px;left:var(--bordo)}
+.su-scuro .dove:not(.con-mappa) .dove-carta{padding-top:150px}
+h1.etichetta{font-size:17px;line-height:1.5}
+button.bottone{border:0;font-family:var(--testo);cursor:pointer}
+.bottone.poi{margin-top:34px;color:var(--carta);background:var(--inchiostro);box-shadow:none}
+.a-schede .bottone.poi{margin-inline:var(--bordo)}
+.seguito+.nota,.accende+.nota{margin-top:30px;max-width:34em}
 
-/* ─────── OFFER BAND ─────── */
-.offer-prem{padding:120px 0;background:var(--bg)}
-.offer-prem-inner{border:1px solid var(--line);border-radius:0;padding:72px;display:grid;
-  grid-template-columns:1fr auto;gap:48px;align-items:center;
-  background:linear-gradient(135deg,var(--accent-soft),transparent 70%)}
-.offer-prem .eyebrow{margin-bottom:20px}
-.offer-prem h2{margin-bottom:18px}
-.offer-prem p{font-size:17px;color:var(--muted);line-height:1.6;max-width:560px}
-@media(max-width:780px){.offer-prem-inner{grid-template-columns:1fr;padding:40px 28px;gap:32px}}
+/* i servizi a lettere grandi: quello che si sta leggendo è acceso */
+.riflette.a-righe .service-row{padding:26px 0 28px}
+.riflette.a-righe .service-name{font-size:clamp(34px,10.6vw,74px)}
+@supports(width:1cqi){.riflette.a-righe .service-name{font-size:min(clamp(34px,10.6vw,74px),calc(98cqi/var(--l,1)))}}
+@media(max-width:999px){.riflette.a-righe .service-testa{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:5px}.riflette.a-righe .service-name{flex:none;min-width:0;max-width:100%}}
+.js .riflette.a-righe .service-row{transition:opacity .45s ease-out,transform .9s var(--molla)}
+.js .riflette .acceso .service-row.visto{opacity:.24}
+.js .riflette .acceso .service-row.visto.qui{opacity:1}
+.intera.a-schede .elenco{display:grid;gap:12px;overflow:visible}
+.intera.a-schede .service-row{aspect-ratio:4/4.7}
+.intera.a-schede [data-iniziale]{aspect-ratio:auto;min-height:236px}
 
-/* ─────── FAQ ─────── */
-.faq-prem{background:var(--surface)}
-.faq-prem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;
-  background:var(--line);border:1px solid var(--line);margin-top:64px}
-.faq-item{background:var(--surface);padding:44px;transition:background .3s}
-.faq-item:hover{background:var(--bg)}
-.faq-item-q{font-family:'Playfair Display',serif;font-size:23px;font-weight:400;line-height:1.2;
-  margin-bottom:16px;letter-spacing:-.01em}
-.faq-item-a{font-size:15px;color:var(--muted);line-height:1.65}
-@media(max-width:780px){.faq-prem-grid{grid-template-columns:1fr}.faq-item{padding:32px 28px}}
+/* il tasto sotto il pollice, e le pagine */
+.barra button{font:600 16px/1 var(--testo);cursor:pointer;border:0}
+.barra .tondo{position:relative;display:grid;place-items:center;flex:none;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;color:#fff;background:none;transition:transform .12s ease-out,background .2s}
+.barra .tondo:active{transform:scale(.92)}
+.barra .tondo svg{width:24px;height:24px}
+.barra button.nav-cta{display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;transition:transform .12s ease-out}
+.barra button.nav-cta:active{transform:scale(.96)}
+.apri i{position:absolute;left:14px;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .45s var(--molla)}
+.apri i:first-child{transform:translateY(-4px)}.apri i:last-child{transform:translateY(4px)}
+.menu .apri i:first-child{transform:rotate(45deg)}.menu .apri i:last-child{transform:rotate(-45deg)}
+@media(max-width:999px){
+.quattro .barra{z-index:80}
+.pagine{position:fixed;z-index:70;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:40px var(--bordo) calc(120px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;color:#fff;background:var(--notte);visibility:hidden;clip-path:circle(0 at 50% calc(100% - 44px));transition:clip-path .7s var(--molla),visibility 0s .5s}
+.pagine a{padding:7px 0;font-family:var(--insegna);font-weight:var(--peso);font-stretch:var(--stringe);letter-spacing:var(--spazio);text-transform:var(--caso);font-size:min(clamp(48px,17.5vw,150px),calc(var(--larga)*.98/var(--l,1)),15svh);line-height:1}
+.pagine a[aria-current]{color:var(--tinta-notte)}
+.menu .pagine{visibility:visible;clip-path:circle(150vmax at 50% calc(100% - 44px));transition:clip-path .8s cubic-bezier(.3,.1,.2,1),visibility 0s}
+.js .pagine a{opacity:0;transform:translateY(40px)}
+.js.menu .pagine a{opacity:1;transform:none;transition:opacity .4s ease-out,transform .7s var(--molla)}
+.js.menu .pagine a:nth-child(1){transition-delay:.2s}.js.menu .pagine a:nth-child(2){transition-delay:.15s}.js.menu .pagine a:nth-child(3){transition-delay:.1s}.js.menu .pagine a:nth-child(4){transition-delay:.05s}
+.menu,.menu body{overflow:hidden}
+}
+@media(min-width:760px) and (max-width:999px){
+.pagine{padding-bottom:64px;clip-path:circle(0 at calc(100% - 200px) 48px)}
+.menu .pagine{clip-path:circle(150vmax at calc(100% - 200px) 48px)}
+}
+/* il telefono messo di traverso */
+@media(max-height:480px) and (max-width:999px){.pagine{flex-flow:row wrap;justify-content:flex-start;align-content:flex-end;gap:0 38px;padding-top:18px}.pagine a{font-size:min(15svh,9vw)}}
 
-/* ─────── TEAM ─────── */
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:64px}
-.team-photo{aspect-ratio:3/4;overflow:hidden;background:var(--accent-soft);margin-bottom:24px;position:relative}
-.team-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:transform .7s cubic-bezier(.22,1,.36,1),filter .5s}
-.team-card:hover .team-photo img{transform:scale(1.05);filter:grayscale(0)}
-.team-name{font-family:'Playfair Display',serif;font-size:26px;font-weight:400;letter-spacing:-.02em;margin-bottom:6px;line-height:1}
-.team-role{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
-.team-bio{font-size:14.5px;color:var(--muted);line-height:1.6}
-@media(max-width:900px){.team-grid{grid-template-columns:1fr;gap:48px;max-width:440px}}
+.pagine-in-fondo{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:26px}
+.pagine-in-fondo a{padding:4px 0;color:#fff}
 
-/* ─────── BEFORE / AFTER ─────── */
-.ba-wrap{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
-.ba-slider{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:ew-resize;user-select:none;background:var(--accent-soft)}
-.ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.ba-after{clip-path:inset(0 0 0 50%)}
-.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none;box-shadow:0 0 24px rgba(0,0,0,.45);z-index:3}
-.ba-handle::after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#0a0a0a;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700}
-.ba-tag{position:absolute;top:16px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.6);padding:6px 13px;backdrop-filter:blur(8px);z-index:2}
-.ba-tag-before{left:16px}.ba-tag-after{right:16px}
-@media(max-width:780px){.ba-wrap{grid-template-columns:1fr}}
+/* l'assistente: una conversazione in mezzo alla pagina */
+.assistente{position:relative;z-index:2;display:none;padding:96px 0 104px;color:var(--su-notte);background:var(--notte)}
+.js .assistente{display:block}
+.assistente+.foto{padding-top:0;border-radius:0}
+.assistente .grande{font-size:min(clamp(44px,13.4vw,128px),calc(var(--larga)*.98/var(--l,1)))}
+.chiacchiera{display:flex;flex-direction:column;align-items:flex-end;gap:10px;margin-top:38px}
+.battuta{align-self:flex-start;max-width:min(88%,17em);padding:18px 22px 19px;border-radius:26px 26px 26px 7px;font-size:22px;line-height:1.32;color:#fff;background:color-mix(in srgb,#fff 15%,var(--notte));text-wrap:pretty}
+.risposta{min-height:54px;padding:0 24px;border:0;border-radius:27px 27px 7px 27px;font:600 19px/1.2 var(--testo);color:var(--su-tinta);background:var(--tinta);cursor:pointer;display:inline-flex;align-items:center}
+.risposta[data-chiedi]{color:#fff;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#fff 42%,var(--notte))}
+.scrivi{align-self:stretch;min-height:60px;margin-top:14px;padding:0 24px;border:0;border-radius:30px;font:400 18px/1 var(--testo);text-align:left;color:var(--piano-notte);background:color-mix(in srgb,#fff 9%,var(--notte));cursor:pointer}
+.chiacchiera .nota{align-self:flex-start;margin-top:6px;color:var(--piano-notte)}
+.js .battuta.sale{transform-origin:0 100%;transform:translateY(24px) scale(.86)}
+.js .risposta.sale{transform-origin:100% 100%;transform:translateY(24px) scale(.86)}
+.js .battuta.visto,.js .risposta.visto{transform:none}
+.js .risposta.visto:active{transform:scale(.96);transition:transform .1s ease-out}
 
-/* ─────── CONTACT page ─────── */
-.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-  border:1px solid var(--line);margin-top:64px}
-.contact-card{background:var(--surface);padding:52px 40px;transition:background .3s}
-.contact-card:hover{background:var(--bg)}
-.contact-card .eyebrow{margin-bottom:18px}
-.contact-card-value{font-family:'Playfair Display',serif;font-size:26px;font-weight:300;letter-spacing:-.02em;line-height:1.2;word-break:break-word}
-.contact-card-value a{transition:color .2s}.contact-card-value a:hover{color:var(--accent)}
-@media(max-width:780px){.contact-grid{grid-template-columns:1fr}}
+.chat-panel{position:fixed;z-index:91;left:0;right:0;bottom:var(--tastiera,0px);height:min(680px,calc(var(--vista,100dvh) - 44px));display:flex;flex-direction:column;border-radius:28px 28px 0 0;overflow:hidden;color:var(--inchiostro);background:var(--carta);visibility:hidden;transform:translateY(105%);transition:transform .5s var(--molla),visibility 0s .4s}
+.chat-panel.open{visibility:visible;transform:none;transition:transform .55s var(--molla)}
+.chat-velo{position:fixed;z-index:90;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s}
+.chat-panel.open+.chat-velo{opacity:1;pointer-events:auto}
+/* Mentre si scrive, fra il campo e la tastiera Safari fa vedere la pagina che sta sotto: lì resta solo la carta */
+@media(max-width:999px){.scrive{background:var(--carta)}.scrive body{visibility:hidden}.scrive .chat-velo{visibility:visible}.scrive .chat-panel{box-shadow:0 120px 0 var(--carta)}}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 16px 15px 22px;color:#fff;background:var(--notte)}
+.chat-head div{min-width:0}
+.chat-head b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.chat-status{display:block;margin-top:1px;font-size:14px;color:var(--piano-notte)}
+.chat-close{flex:none;width:44px;height:44px;border:0;border-radius:50%;font:400 27px/1 var(--testo);color:#fff;background:rgba(255,255,255,.14);cursor:pointer}
+.chat-body{flex:1;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;padding:20px 16px}
+.chat-msg{max-width:86%;padding:12px 17px 13px;border-radius:22px;font-size:17px;line-height:1.42;overflow-wrap:anywhere;animation:arriva .4s var(--molla)}
+@keyframes arriva{from{opacity:0;transform:translateY(12px) scale(.94)}}
+.chat-msg.bot{align-self:flex-start;transform-origin:0 100%;border-bottom-left-radius:7px;background:color-mix(in srgb,var(--inchiostro) 8%,var(--carta))}
+.chat-msg.user{align-self:flex-end;transform-origin:100% 100%;border-bottom-right-radius:7px;color:var(--su-tinta);background:var(--tinta)}
+.chat-quick{align-self:flex-end}
+.chat-quick button,.chat-wa{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:0;border-radius:24px 24px 7px 24px;font:600 17px/1.2 var(--testo);color:var(--su-tinta);background:var(--tinta);cursor:pointer}
+.chat-wa{display:flex;width:max-content;margin-top:10px;border-radius:24px}
+.chat-foot{display:flex;gap:9px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--riga)}
+.chat-foot input{flex:1;min-width:0;height:50px;padding:0 20px;border:1px solid color-mix(in srgb,var(--inchiostro) 45%,var(--carta));border-radius:25px;font:400 17px/1 var(--testo);color:var(--inchiostro);background:transparent}
+.chat-foot input::placeholder{color:var(--piano);opacity:1}
+.chat-foot button{flex:none;width:50px;height:50px;border:0;border-radius:50%;font:600 23px/1 var(--testo);color:var(--su-tinta);background:var(--tinta);cursor:pointer}
 
-/* ─────── INNER PAGE HERO (compact) ─────── */
-.hero.compact{min-height:62vh}
-.hero.compact .hero-top{padding-bottom:14vh}
-.hero.compact .hero-inner{padding:120px 0 64px}
+/* tutte le fotografie */
+.parete{padding:12px}
+.quadri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quadretto{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden}
+.quadretto:nth-child(3n+1){grid-column:1/-1;aspect-ratio:4/4.6}
+.quadretto:nth-child(3n+2):last-child{grid-column:1/-1;aspect-ratio:4/3}
+.vanti+.parete,.frase+.parete{margin-top:-20px}
 
-/* ─────── CTA FINAL ─────── */
-.cta-final-prem{background:var(--ink);color:#fff;padding:180px 0;position:relative;overflow:hidden}
-.cta-final-prem::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:120vw;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,var(--accent-soft),transparent 60%);
-  pointer-events:none;opacity:.45;animation:ctaPulse 9s ease-in-out infinite alternate}
-@keyframes ctaPulse{0%{transform:translate(-50%,-50%) scale(.9)}100%{transform:translate(-50%,-50%) scale(1.1)}}
-.cta-final-prem .wrap{position:relative;z-index:1;text-align:center}
-.cta-final-prem h2{color:#fff;margin-bottom:32px}
-.cta-final-prem h2 em{color:var(--accent);font-style:italic}
-.cta-final-prem p{font-size:20px;color:rgba(255,255,255,.72);max-width:640px;margin:0 auto 56px;line-height:1.55;font-weight:300}
-.cta-final-prem .btn-prem{font-size:16px;padding:22px 40px}
-
-/* ─────── FOOTER ─────── */
-.footer-prem{padding:72px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
-.footer-prem .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
-.footer-prem-brand{font-family:'Playfair Display',serif;font-size:28px;color:var(--ink);letter-spacing:-.03em;font-weight:300}
-.footer-prem-brand em{font-style:italic;color:var(--accent)}
-.footer-prem-links{display:flex;gap:32px;font-size:12.5px}
-.footer-prem-links a{color:var(--muted);transition:color .2s}.footer-prem-links a:hover{color:var(--ink)}
-.footer-prem-credit{margin-top:8px;font-size:11.5px;letter-spacing:.04em}
-
-/* ─────── REVEAL animations ─────── */
-.js .reveal{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.reveal.in{opacity:1;transform:none}
-.reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}.reveal-d3{transition-delay:.36s}.reveal-d4{transition-delay:.48s}
-/* fail-safe: senza JS o con "riduci animazioni" il contenuto resta sempre visibile */
-@media (prefers-reduced-motion:reduce){.js .reveal,.js .hero-h1,.js .hero-sub,.js .hero-ctas,.js .hero-top{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
-
-/* Hero stagger animation on load */
-.js .hero-h1,.js .hero-sub,.js .hero-ctas,.js .hero-top{opacity:0;animation:heroIn 1.1s cubic-bezier(.22,1,.36,1) forwards}
-.hero-top{animation-delay:.15s}
-.hero-h1{animation-delay:.35s}
-.hero-sub{animation-delay:.55s}
-.hero-ctas{animation-delay:.75s}
-@keyframes heroIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-
-/* Sticky scroll indicator */
-.scroll-indicator{position:fixed;left:48px;top:50%;transform:translateY(-50%);z-index:50;
-  display:flex;flex-direction:column;gap:18px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;
-  color:var(--muted)}
-.scroll-indicator span{display:flex;align-items:center;gap:14px;cursor:pointer;transition:color .25s}
-.scroll-indicator span::before{content:'';width:18px;height:1px;background:var(--muted);transition:width .35s,background .25s}
-.scroll-indicator span.active::before,.scroll-indicator span:hover::before{width:42px;background:var(--accent)}
-.scroll-indicator span.active,.scroll-indicator span:hover{color:var(--accent)}
-@media(max-width:1180px){.scroll-indicator{display:none}}
-
-/* Scrollbar */
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
-
-/* ─────── CHAT WIDGET ─────── */
-.chat-fab{position:fixed;bottom:26px;right:26px;z-index:200;width:62px;height:62px;border-radius:50%;background:var(--accent);color:var(--bg);border:none;cursor:pointer;box-shadow:0 16px 44px var(--accent-soft);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
-.chat-fab:hover{transform:scale(1.08)}
-.chat-fab svg{width:27px;height:27px}
-.chat-fab::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:chatPulse 2.4s ease-out infinite;pointer-events:none}
-@keyframes chatPulse{0%{transform:scale(1);opacity:.65}100%{transform:scale(1.55);opacity:0}}
-.chat-panel{position:fixed;bottom:104px;right:26px;z-index:201;width:362px;max-width:calc(100vw - 36px);height:524px;max-height:calc(100vh - 150px);background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 34px 90px rgba(0,0,0,.30);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(20px) scale(.96);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
-.chat-panel.open{opacity:1;transform:none;pointer-events:auto}
-.chat-head{padding:18px 20px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px}
-.chat-avatar{width:42px;height:42px;border-radius:50%;background:var(--accent);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:16px}
-.chat-head b{font-size:15px;display:block;line-height:1.2}
-.chat-head .chat-status{font-size:11px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:6px;margin-top:2px}
-.chat-head .chat-status::before{content:'';width:7px;height:7px;border-radius:50%;background:#3ddc84}
-.chat-close{margin-left:auto;background:none;border:none;color:rgba(255,255,255,.7);font-size:24px;cursor:pointer;line-height:1}
-.chat-body{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
-.chat-msg{max-width:84%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.5;animation:chatIn .3s ease}
-@keyframes chatIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.chat-msg.bot{background:var(--surface);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-.chat-msg.user{background:var(--accent);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
-.chat-quick{display:flex;flex-wrap:wrap;gap:8px}
-.chat-quick button{background:none;border:1px solid var(--accent);color:var(--accent);padding:8px 14px;border-radius:999px;font-size:13px;cursor:pointer;transition:background .2s,color .2s;font-family:inherit}
-.chat-quick button:hover{background:var(--accent);color:var(--bg)}
-.chat-foot{padding:14px;border-top:1px solid var(--line);display:flex;gap:8px;background:var(--surface)}
-.chat-foot input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-size:14px;font-family:inherit;background:var(--bg);color:var(--ink);outline:none}
-.chat-foot input:focus{border-color:var(--accent)}
-.chat-foot button{background:var(--accent);color:var(--bg);border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:17px;flex-shrink:0}
-.chat-wa{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#25d366;color:#fff!important;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none}
-@media(max-width:480px){.chat-panel{bottom:90px;right:14px;height:68vh}.chat-fab{bottom:16px;right:16px}}
-
-/* Mobile sticky CTA */
-.mobile-sticky{display:none!important}
-@media(max-width:780px){
-  body{padding-bottom:0}
+@media(max-width:350px){.quattro .barra .tondo{width:44px}.barra button.nav-cta{padding:0 16px}}
+@media(min-width:760px){
+.quattro .apre .quadro{--lato:20px;--su:20px}
+.quattro .hero-testo .insegna{margin:-30px 0 -60px;padding:30px 0 60px}
+.quattro .apre+.frase{padding-top:120px}
+.quattro .testata{padding-top:20px}
+.quattro .testata .quadro{height:62svh;margin:0 20px;border-radius:36px}
+.titolo-pagina{padding:56px 0 40px}
+.testata+.frase{padding-top:60px}
+.testata+.servizi{padding-top:40px}
+.interna .marca{top:48px;left:52px;max-width:calc(var(--accanto,46vw) - 52px);line-height:1.3;white-space:normal;opacity:1;pointer-events:auto;transform:none;font-size:20px}
+.interna .marca.meg-logo-wide,.interna .marca.meg-logo-mark{position:absolute;top:40px;left:44px}
+.interna:has(.testata.con-foto) .marca:not(.meg-logo-wide,.meg-logo-mark){position:fixed;top:18px;left:var(--bordo);max-width:calc(var(--accanto,46vw) - var(--bordo));padding:0 22px;border-radius:999px;font-size:17px;line-height:62px;white-space:nowrap}
+.su-scuro .marca{top:36px;left:var(--bordo)}
+h1.etichetta{font-size:19px}
+.riflette.a-righe .service-name{font-size:clamp(40px,4.7vw,84px)}
+@supports(width:1cqi){.riflette.a-righe .service-name{font-size:min(clamp(40px,4.7vw,84px),calc(98cqi/var(--l,1)))}}
+.bottone.poi{margin-top:44px}
+.a-righe:not(.intera) .bottone.poi{grid-column:2;justify-self:start;margin-top:0}
+.intera.a-righe .dentro{display:block}
+.intera.a-righe .service-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6vw;align-items:baseline;padding:38px 0 42px}
+.intera.a-righe .service-desc{margin:0}
+.intera.a-schede .elenco{display:flex;gap:16px}
+.intera.a-schede .service-row{aspect-ratio:auto}
+.assistente{padding:170px 0 180px}
+.assistente .dentro{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:6vw;align-items:start}
+.assistente .grande{font-size:min(clamp(48px,7.4vw,136px),calc((var(--larga) - 6vw)*.49/var(--l,1)))}
+.chiacchiera{gap:12px;margin-top:6px}
+.battuta{font-size:27px;padding:24px 30px 26px;border-radius:32px 32px 32px 8px}
+.risposta{min-height:62px;padding:0 30px;border-radius:31px 31px 8px 31px;font-size:21px}
+.parete{padding:20px}
+.quadri{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.quadretto,.quadretto:nth-child(n){grid-column:span 2;aspect-ratio:auto;height:100%;min-height:clamp(260px,25vw,470px);border-radius:30px}
+.quadretto:nth-child(3n+1){grid-column:span 4;grid-row:span 2}
+.quadretto:nth-child(6n+4){grid-column:3/-1}
+.quadretto:nth-child(3n+1):last-child{grid-column:1/-1;grid-row:auto;height:72svh}
+.quadretto:nth-child(3n+1):nth-last-child(2),.quadretto:nth-child(3n+2):last-child{grid-column:span 3;grid-row:auto;aspect-ratio:auto;height:62svh}
+.n-1 .quadretto:last-child{height:80svh}
+.vanti+.parete,.frase+.parete{margin-top:-60px}
+}
+@media(min-width:1000px){
+.quattro .demo-banner{padding-left:var(--bordo);text-align:left}
+.quattro .sito{position:fixed;z-index:80;top:18px;right:var(--bordo);display:flex;align-items:center;padding:6px;border-radius:999px;color:#fff;background:color-mix(in srgb,var(--notte) 86%,transparent);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 14px 38px rgba(0,0,0,.3);view-transition-name:barra}
+.quattro .barra{position:static;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;view-transition-name:none}
+.apri,.barra .chiama{display:none!important}
+.pagine{display:flex}
+.pagine a{display:flex;align-items:center;min-height:48px;padding:0 19px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:background .2s}
+.pagine a:hover,.pagine a[aria-current]{background:rgba(255,255,255,.13)}
+.riflette.a-righe .elenco:hover .service-row.visto{opacity:.3}
+.riflette.a-righe .elenco .service-row.visto:hover{opacity:1}
+.chat-panel{left:auto;right:var(--bordo);top:92px;bottom:auto;width:420px;height:min(660px,calc(100dvh - 116px));border-radius:30px;box-shadow:0 30px 90px rgba(0,0,0,.35);opacity:0;transform:translateY(-14px) scale(.94);transform-origin:80% 0;transition:transform .35s var(--molla),opacity .2s,visibility 0s .3s}
+.chat-panel.open{opacity:1;transform:none;transition:transform .5s var(--molla),opacity .25s}
+.chat-panel.open+.chat-velo{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+@view-transition{navigation:none}
+.js .quattro .apre{height:auto}
+.js .quattro .hero-testo .insegna,.chat-msg{animation:none}
+.pagine,.menu .pagine,.js.menu .pagine a,.chat-panel,.chat-panel.open,.apri i{transition:none}
+.js .pagine a{opacity:1;transform:none}
 }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Trattoria Bella", "description": "Piatti curati, ingredienti selezionati e un’esperienza semplice da prenotare.", "address": {"@type": "PostalAddress", "addressLocality": "Como", "addressCountry": "IT"}}</script>
-<style id="meg-demo-esempio">/* scritta MEG: attività, nomi e recensioni di questo demo sono di esempio */.meg-demo-esempio{position:fixed;top:0;left:0;right:0;z-index:100001;height:30px;display:flex;align-items:center;justify-content:center;gap:.35em;padding:0 12px;background:#f5f5f7;color:#1d1d1f;border-bottom:1px solid rgba(0,0,0,.1);font:500 12.5px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none;text-align:center;white-space:nowrap}.meg-demo-esempio b{font-weight:700}@media(max-width:380px){.meg-demo-esempio{font-size:11.5px;padding:0 8px}}.nav{top:30px}[id]{scroll-margin-top:30px}</style>
-<style class="meg-ritocco-2611">
-/* difetto già online, corretto il 26/11: con il nome lungo la barra va su due righe e la prima riga delle sezioni
-   restava sotto la barra dopo un salto dal menu: i salti arrivano 32 px più in basso */
-@media(max-width:430px){html [id]{scroll-margin-top:62px}}
-/* difetto già online, corretto il 26/11: col tema scuro la testa della chat era chiara e nome, stato e × bianchi */
-body .chat-head{background:#1d1d1f}
-</style>
-<link rel="stylesheet" href="/meg/esempio.css"></head>
-<body>
-<div class="meg-demo-esempio" role="note"><span>Esempio MEG · attività e nomi di fantasia</span><a class="meg-request" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">Richiedi la tua demo</a></div>
-<nav class="nav" id="topnav"><div class="nav-logo">TR<em>·</em> Trattoria Bella</div><div class="nav-c"><a href="index.html">Home</a><a href="servizi.html">Servizi</a><a href="chi-siamo.html" style="color:var(--accent)">Chi siamo</a><a href="contatti.html">Contatti</a><a href="#contatti" data-simula class="nav-cta">Prova ora ↗</a></div></nav>
-<aside class="scroll-indicator"><span data-target="hero" class="active">Intro</span><span data-target="manifesto">Manifesto</span><span data-target="team">Team</span><span data-target="galleria">Galleria</span><span data-target="recensioni">Voci</span><span data-target="contatti">Contatti</span></aside>
-<section class="hero compact" id="hero"><div class="hero-bg"><img src="/meg/assets/photos/restaurant/0.jpg" alt="Trattoria Bella"></div><div class="hero-grain"></div><div class="hero-inner wrap"><div class="hero-top"><div><span>Ristorante / food</span><span>Chi siamo</span></div><div><span>Como</span></div></div><h1 class="hero-h1 huge">Chi <em>siamo</em></h1><p class="hero-sub">Le persone, il metodo e la cura che mettiamo in ogni lavoro.</p><div class="hero-ctas"><a href="#contatti" data-simula class="btn-prem">Simula la prenotazione</a><a href="#team" class="btn-prem btn-prem-ghost">Conosci il team</a></div></div></section><section class="manifesto" id="manifesto"><div class="wrap"><div class="section-num reveal">— <em>Manifesto</em></div><h2 class="manifesto-quote reveal reveal-d1">Non serviamo cibo. <em>Cuciniamo memoria</em>, quella che vuoi tornare a ricordare.</h2><div class="manifesto-attr reveal reveal-d2">Trattoria Bella · Como</div></div></section><section id="team" class="meg-reviews"><div class="wrap"><h2>Chi ti accoglie.</h2><p>Nella tua versione qui potrai presentare le persone del team, con ruoli, competenze e fotografie approvate.</p></div></section><section id="galleria"><div class="wrap"><div class="section-num reveal">— <em>Galleria</em></div><h2 class="big reveal" style="margin-bottom:80px">Dalla cucina,<br><em>alla tavola.</em></h2><div class="gallery-prem"><div class="gp-card reveal"><img src="/meg/assets/photos/restaurant/0.jpg" alt="Piatto firma" loading="lazy"><div class="gp-card-label">Piatto firma</div></div><div class="gp-card reveal"><img src="/meg/assets/photos/restaurant/1.jpg" alt="Sala" loading="lazy"><div class="gp-card-label">Sala</div></div><div class="gp-card reveal"><img src="/meg/assets/photos/restaurant/2.jpg" alt="Ingredienti" loading="lazy"><div class="gp-card-label">Ingredienti</div></div><div class="gp-card reveal"><img src="/meg/assets/photos/restaurant/3.jpg" alt="Impiattamento" loading="lazy"><div class="gp-card-label">Impiattamento</div></div></div></div></section><section id="recensioni" class="meg-reviews"><div class="wrap"><h2>Le voci dei clienti.</h2><p>Qui potrai mostrare recensioni autentiche della tua attività, con il permesso di chi le ha scritte.</p></div></section><section class="cta-final-prem" id="contatti"><div class="wrap"><div class="section-num reveal" style="justify-content:center;color:rgba(255,255,255,.55)">— <em style="color:#fff">Iniziamo</em> —</div><h2 class="huge reveal reveal-d1" style="margin-bottom:32px">Pronto<br><em>quando lo sei tu.</em></h2><p class="reveal reveal-d2">Nella prova puoi scegliere giorno e ora e vedere come cambia l’agenda. Nessun messaggio verrà inviato.</p><div class="reveal reveal-d3" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a href="#contatti" data-simula class="btn-prem">Simula la prenotazione</a></div></div></section>
-<footer class="footer-prem"><div class="wrap"><div><div class="footer-prem-brand">TR<em>·</em> Trattoria Bella</div><div class="footer-prem-credit">© 2026 Trattoria Bella · Como</div></div><div class="footer-prem-links"><a href="index.html">Home</a><a href="servizi.html">Servizi</a><a href="chi-siamo.html">Chi siamo</a><a href="contatti.html">Contatti</a><a href="https://pay.megwebstudio.com/privacy">Privacy</a></div></div></footer>
-<div class="mobile-sticky mobile-cta">
-  <a href="#contatti" data-simula class="btn-prem">Simula la prenotazione</a>
-  <a href="contatti.html" class="btn-prem btn-prem-ghost" style="border-color:var(--ink);color:var(--ink)">Contatti</a>
-</div>
-<button class="chat-fab" id="chatFab" aria-label="Apri chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></button>
-<script>
-(function(){
-  var r=document.querySelectorAll('.reveal');
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
-    r.forEach(function(el){io.observe(el)});
-  }else{r.forEach(function(el){el.classList.add('in')})}
-  var nv=document.getElementById('topnav');
-  if(nv){window.addEventListener('scroll',function(){if(window.scrollY>80)nv.classList.add('scrolled');else nv.classList.remove('scrolled')},{passive:true})}
-  var st=document.querySelectorAll('.stat-prem-value[data-target]');
-  if(st.length&&'IntersectionObserver' in window){
-    function cUp(el){var t=parseFloat(el.dataset.target),sf=el.dataset.suffix||'',fl=t%1!==0,d=1600,s=null;
-      (function step(ts){if(!s)s=ts;var p=Math.min((ts-s)/d,1),ea=1-Math.pow(1-p,3);
-        el.textContent=(fl?(ea*t).toFixed(1):Math.round(ea*t))+sf;if(p<1)requestAnimationFrame(step)})()}
-    var sio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){cUp(en.target);sio.unobserve(en.target)}})},{threshold:.5});
-    st.forEach(function(s){sio.observe(s)});
+<script>document.documentElement.classList.add("js");["pagereveal","pageswap"].forEach(n=>addEventListener(n,e=>{const t=e.viewTransition;t&&[t.ready,t.finished,t.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}))}))</script>
+
+<link href="/meg/esempi.css" rel="stylesheet"/><meta property="og:image" content="https://megwebstudio.com/meg/assets/photos/restaurant/0.jpg">
+</head>
+<body class="viva l-dmserif quattro interna"><div aria-label="MEG Web Studio" id="meg-alto" role="region"><span><b data-de="MEG-Beispiel" data-en="MEG example">Esempio MEG</b><i data-de="Betrieb und Namen sind erfunden" data-en="Fictional business and names">Attività e nomi di fantasia</i></span><a class="meg-request" data-de="Will ich auch" data-en="I want one" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">Ne voglio uno</a></div>
+<header><a class="marca brand" href="index.html">Trattoria Bella</a></header>
+<nav aria-label="Pagine" class="sito"><div class="pagine" id="pagine"><a href="index.html" style="--l:2.405">Inizio</a><a href="servizi.html" style="--l:3.782">In tavola</a><a aria-current="page" href="chi-siamo.html" style="--l:4.251">Chi siamo</a><a href="contatti.html" style="--l:3.534">Contatti</a></div><div class="barra"><button aria-controls="pagine" aria-expanded="false" aria-label="Apri le pagine" class="tondo apri" type="button"><i></i><i></i></button><a aria-label="Chiama" class="tondo chiama" data-finto="telefono" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6.6 3.5 9 3.5l1.7 4.3-2.2 1.7a13 13 0 0 0 6 6l1.7-2.2 4.3 1.7v2.4c0 1.7-1.4 3.1-3.1 3.1C10.3 20.5 3.5 13.7 3.5 6.6c0-1.7 1.4-3.1 3.1-3.1z"></path></svg></a><button aria-label="Scrivi all’assistente" class="tondo chat-fab" id="chatFab" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 4c5 0 9 3.1 9 7.2s-4 7.2-9 7.2c-.9 0-1.8-.1-2.6-.3L4.6 20.6l1-4C4 15.3 3 13.4 3 11.2 3 7.1 7 4 12 4z"></path></svg></button><a class="nav-cta meg-prenota" href="index.html?prova=1">Prenota</a></div></nav>
+<main>
+<section class="hero testata con-foto" id="inizio"><div class="quadro"><div class="hero-photo"><img alt="Trattoria Bella" decoding="async" fetchpriority="high" src="/meg/assets/photos/restaurant/0.jpg" style="object-position:50% 50%"/></div></div><div class="dentro"><h1 class="grande titolo-pagina" style="--l:2.616">Chi siamo</h1></div></section>
+<section class="frase"><div class="dentro"><p class="accende">Siamo la terza generazione in cucina. Le ricette sono quelle della nonna e la spesa si fa al mercato, la mattina presto. Se hai un’allergia dillo a chi ti accompagna al tavolo.</p></div></section>
+<section aria-label="Fotografie" class="foto parete" id="galleria"><div class="quadri n-3"><figure class="quadretto ed-card" style="--n:0"><div class="ed-foto"><img alt="Trattoria" decoding="async" loading="lazy" src="/meg/assets/photos/restaurant/1.jpg" style="object-position:50% 50%"/></div></figure><figure class="quadretto ed-card" style="--n:1"><div class="ed-foto"><img alt="Trattoria" decoding="async" loading="lazy" src="/meg/assets/photos/restaurant/3.jpg" style="object-position:45% 50%"/></div></figure><figure class="quadretto ed-card" style="--n:2"><div class="ed-foto"><img alt="Trattoria" decoding="async" loading="lazy" src="/meg/assets/photos/restaurant/2.jpg" style="object-position:47% 50%"/></div></figure></div></section>
+<section class="saluto contact" id="contatti"><div class="dentro"><h2 class="grande sale" style="--l:3.605">Ti teniamo un tavolo?</h2><a class="numero" data-finto="telefono" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta" style="--l:7.219">+39 333 000 0000</a><div class="azioni"><a class="bottone pieno meg-prenota" href="index.html?prova=1">Prenota</a><a class="bottone" data-finto="whatsapp" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">Scrivici su WhatsApp</a><a class="bottone" data-finto="mail" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">Scrivici una mail</a></div></div></section>
+</main>
+<footer class="fondo"><div class="dentro"><p class="fondo-nome">Trattoria Bella</p><div class="recapiti"><div><span>Telefono e WhatsApp</span><a data-finto="telefono" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">+39 333 000 0000</a></div><div><span>Email</span><a data-finto="mail" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">la tua mail</a></div></div><p class="pagine-in-fondo"><a href="index.html">Inizio</a><a href="servizi.html">In tavola</a><a href="chi-siamo.html">Chi siamo</a><a href="contatti.html">Contatti</a></p><p class="fondo-riga">© 2026 Trattoria Bella · Piazza San Fedele, Como · Le immagini sono illustrative.</p><a class="fondo-privacy" href="/privacy/">Privacy</a></div></footer><section id="meg-basso"><div><small data-de="Ein Beispiel von MEG Web Studio" data-en="An example by MEG Web Studio">Un esempio di MEG Web Studio</small><h2 data-de="So kann deine aussehen." data-en="It can be yours.">Può essere tuo.</h2><p class="detto" data-de="Sag uns, wer du bist und was du machst. Wir bereiten einen Entwurf mit deinem Namen vor: Du schaust ihn an und entscheidest danach." data-en="Tell us who you are and what you do. We prepare a draft with your name on it: look at it, then decide.">Ci dici chi sei e che cosa fai. Noi prepariamo la bozza con il tuo nome: la guardi, e decidi dopo.</p><a class="si meg-request" data-de="So eine Website möchte ich" data-en="I want a site like this" href="/?meg_origin=demo&amp;settore=restaurant&amp;pacchetto=premium_ai#richiesta">Voglio un sito così</a><a class="altra" data-de="Dasselbe Geschäft in Standard ansehen" data-en="See the same shop in Standard" href="../standard/">Guarda lo stesso negozio in Standard</a><a class="no" data-de="Zurück zu MEG Web Studio" data-en="Back to MEG Web Studio" data-siti="" href="/siti-web/">Torna a MEG Web Studio</a></div></section>
+<div aria-label="Chat con l’assistente" class="chat-panel" id="chatPanel" role="dialog"><div class="chat-head"><div><b>Trattoria Bella</b><span class="chat-status">Assistente automatico · prova</span></div><button aria-label="Chiudi" class="chat-close" id="chatClose" type="button">×</button></div><div aria-live="polite" class="chat-body" id="chatBody"></div><div class="chat-foot"><input aria-label="Il tuo messaggio" autocomplete="off" enterkeyhint="send" id="chatInput" placeholder="Scrivi un messaggio…" type="text"/><button aria-label="Invia" id="chatSend" type="button">↑</button></div></div><div class="chat-velo"></div>
+<script>(() => {
+  const d = document, tutto = d.documentElement, calmo = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const hero = d.querySelector(".hero"), frase = d.querySelector(".accende"), testo = d.querySelector(".hero-testo"), barra = d.querySelector(".barra"), parole = [];
+  let accese = 0, chiesto = false;
+  if (frase && !calmo) {
+    const testo = frase.textContent.trim().split(/\s+/);
+    frase.textContent = "";
+    testo.forEach((t, n) => {
+      const s = d.createElement("span");
+      s.className = "p"; s.textContent = t; parole.push(s);
+      frase.append(s, n < testo.length - 1 ? " " : "");
+    });
   }
-  var inds=document.querySelectorAll('.scroll-indicator span');
-  var secs=Array.prototype.map.call(inds,function(s){return document.getElementById(s.dataset.target)});
-  inds.forEach(function(s){s.addEventListener('click',function(){var el=document.getElementById(s.dataset.target);if(el)el.scrollIntoView({behavior:'smooth'})})});
-  function syncInd(){var y=window.scrollY+window.innerHeight*.4,idx=0;
-    for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].offsetTop<=y)idx=i}
-    inds.forEach(function(s,i){s.classList.toggle('active',i===idx)})}
-  window.addEventListener('scroll',syncInd,{passive:true});syncInd();
-  var heroBg=document.querySelector('.hero-bg');
-  if(heroBg){window.addEventListener('scroll',function(){var y=window.scrollY;if(y<window.innerHeight)heroBg.style.transform='translateY('+(y*.32)+'px)'},{passive:true})}
-  document.querySelectorAll('.ba-slider').forEach(function(sl){
-    var after=sl.querySelector('.ba-after'),handle=sl.querySelector('.ba-handle'),drag=false;
-    function setPos(x){var rect=sl.getBoundingClientRect();var pct=Math.max(2,Math.min(98,((x-rect.left)/rect.width)*100));
-      after.style.clipPath='inset(0 0 0 '+pct+'%)';handle.style.left=pct+'%'}
-    sl.addEventListener('mousedown',function(ev){drag=true;setPos(ev.clientX)});
-    window.addEventListener('mousemove',function(ev){if(drag)setPos(ev.clientX)});
-    window.addEventListener('mouseup',function(){drag=false});
-    sl.addEventListener('touchstart',function(ev){drag=true;setPos(ev.touches[0].clientX)},{passive:true});
-    sl.addEventListener('touchmove',function(ev){if(drag)setPos(ev.touches[0].clientX)},{passive:true});
-    sl.addEventListener('touchend',function(){drag=false});
+  const passo = () => {
+    chiesto = false;
+    const alto = innerHeight;
+    tutto.classList.toggle("oltre", scrollY > alto * .7);
+    if (hero && !calmo) hero.style.setProperty("--p", Math.min(1, Math.max(0, scrollY / alto)).toFixed(3));
+    if (accese < parole.length) {
+      const r = frase.getBoundingClientRect();
+      const fin = Math.min(parole.length, Math.ceil((alto * .84 - r.top) / (r.height + alto * .22) * parole.length));
+      while (accese < fin) parole[accese++].classList.add("si");
+    }
+  };
+  addEventListener("scroll", () => { if (!chiesto) { chiesto = true; requestAnimationFrame(passo); } }, { passive: true });
+  addEventListener("resize", passo);
+  passo();
+  // Le misure delle scritte grandi valgono per il loro carattere: finché non arriva, o se non arriva mai, niente esce dallo schermo.
+  const scritte = [...d.querySelectorAll(".insegna,.giro,.numero,.grande,.via,.service-name,.ed-title,.offerta .detto")], riga = d.createRange();
+  // Le parole piccole vanno a capo con quella dopo: mai «I» da sola su una riga, mai una «e» appesa in fondo, mai «18» senza «franchi».
+  const piccole = quanto => new RegExp("(^|[\\s(«])(i|il|lo|la|le|gli|un|una|e|ed|o|a|al|alla|ai|di|del|della|dei|da|dal|in|su|per|con|chf|\\d{1,4})\\s+(?=\\S{2," + quanto + "}(?:\\s|$))", "gi");
+  d.querySelectorAll(".grande,.service-name,.ed-title,.offerta .detto").forEach(x => {
+    const giro = d.createTreeWalker(x, 4), legate = piccole(x.matches(".service-name,.titolo-pagina") ? 13 : 9);
+    while (giro.nextNode()) { const ora = giro.currentNode.data.replace(legate, "$1$2\u00a0"); if (ora !== giro.currentNode.data) giro.currentNode.data = ora; }
   });
+  const lunga = x => {       // da dove comincia a dove finisce la scritta, coi decimali: per mezzo pixel una parola si spezzava lo stesso
+    const giro = d.createTreeWalker(x, 4); let sx = Infinity, dx = -Infinity;
+    while (giro.nextNode()) {
+      riga.selectNodeContents(giro.currentNode);
+      const r = riga.getBoundingClientRect();
+      if (r.width) { sx = Math.min(sx, r.left); dx = Math.max(dx, r.right); }
+    }
+    return dx - sx;
+  };
+  // La grandezza chiesta dal cliente (site_revisions.py la scrive accanto alla scritta) resta la sua: si stringe solo se non ci sta.
+  const sue = scritte.map(x => [x.style.getPropertyValue("font-size"), x.style.getPropertyPriority("font-size")]);
+  const entra = () => {
+    scritte.forEach((x, n) => { x.style.setProperty("font-size", ...sue[n]); x.style.overflowWrap = "normal"; delete x.dataset.stretta; });
+    const troppo = scritte.map(x => {
+      const s = getComputedStyle(x), q = getComputedStyle(x.parentElement), dentro = (e, z) => e.getBoundingClientRect().width - parseFloat(z.paddingLeft) - parseFloat(z.paddingRight);
+      return [x, Math.min(dentro(x, s), dentro(x.parentElement, q)), lunga(x), parseFloat(s.fontSize)];
+    }).filter(([, c, s]) => c > 0 && s > c + .01);
+    scritte.forEach(x => { x.style.overflowWrap = ""; });
+    troppo.forEach(([x, c, s, f]) => { x.style.setProperty("font-size", Math.floor(f * c / s * 98) / 100 + "px"); x.dataset.stretta = ""; });
+    if (testo) hero.style.setProperty("--testo", testo.offsetHeight + "px");                     // fin dove la foto si tinge
+    if (barra) tutto.style.setProperty("--accanto", (getComputedStyle(barra).position === "static" ? barra.parentElement : barra).getBoundingClientRect().left - 16 + "px");   // fin dove arriva il nome, accanto al menu
+  };
+  let largo = innerWidth;
+  entra();
+  if (d.fonts) d.fonts.ready.then(entra);
+  addEventListener("resize", () => { if (innerWidth !== largo) { largo = innerWidth; entra(); } });
+  const mostra = x => x.classList.add("visto"), chi = d.querySelectorAll(".sale,.a-righe .service-row,.mappa,.hero-vie,.dove-carta");
+  if ("IntersectionObserver" in window) {
+    const occhio = new IntersectionObserver(v => v.forEach(x => { if (x.isIntersecting) { mostra(x.target); occhio.unobserve(x.target); } }), { rootMargin: "0px 0px -9% 0px" });
+    chi.forEach(x => occhio.observe(x));
+  } else chi.forEach(mostra);
+  // «19:00-22:30» resta intera: a fine riga si spezzava dopo il trattino.
+  d.querySelectorAll(".scritti").forEach(x => [...x.childNodes].filter(n => n.nodeType === 3).forEach(n => {
+    const pezzi = n.data.split(/(\b\d{1,2}(?:[:.]\d{2})?\s?[-–—]\s?\d{1,2}(?:[:.]\d{2})?\b)/);
+    if (pezzi[1]) n.replaceWith(...pezzi.map((p, i) => i % 2 ? Object.assign(d.createElement("span"), { className: "fascia", textContent: p }) : p));
+  }));
+  const adesso = d.querySelector(".adesso");
+  if (adesso) {
+    const ore = JSON.parse(adesso.dataset.ore), nomi = ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"];
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Zurich", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const oggi = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(p.weekday), ora = +p.hour * 60 + +p.minute;
+    const detta = m => { m %= 1440; return !m ? "a mezzanotte" : m === 720 ? "a mezzogiorno" : (m >= 60 && m < 120 ? "all’" : "alle ") + Math.floor(m / 60) + (m % 60 ? "." + String(m % 60).padStart(2, "0") : ""); };
+    const ieri = ore[(oggi + 6) % 7].map(([da, fino]) => [da - 1440, fino - 1440]);
+    const ora_ = [...ieri, ...ore[oggi]].find(([a, b]) => a <= ora && ora < b);
+    let testo = "";
+    // Nei giorni di festa l'orario scritto non vale: lo si dice, invece di mandare qualcuno davanti a una porta chiusa.
+    const [anno, mese, giorno] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich" }).format(new Date()).split("-").map(Number);
+    const a = anno % 19, b = Math.floor(anno / 100), c = anno % 100, q = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - q - c % 4) % 7, m = Math.floor((a + 11 * q + 22 * l) / 451), k = q + l - 7 * m + 114;
+    const pasqua = Date.UTC(anno, Math.floor(k / 31) - 1, k % 31 + 1), dopo = Math.round((Date.UTC(anno, mese - 1, giorno) - pasqua) / 864e5);
+    const fisse = { CH: ["1-1", "2-1", "6-1", "19-3", "1-5", "29-6", "1-8", "15-8", "1-11", "8-12", "25-12", "26-12"], IT: ["1-1", "6-1", "25-4", "1-5", "2-6", "15-8", "1-11", "8-12", "25-12", "26-12"] };
+    const festa = (fisse[adesso.dataset.paese] || fisse.CH).includes(giorno + "-" + mese) || [-2, 0, 1, 39, 50, 60].includes(dopo);
+    if (festa) testo = "Oggi è festa: meglio chiamare prima";
+    else if (ora_) testo = ora_[1] - ora_[0] >= 1440 ? "Sempre aperto" : "Aperto adesso, fino " + detta(ora_[1]);
+    else for (let g = 0; g < 7 && !testo; g++) {
+      const f = ore[(oggi + g) % 7].find(([a]) => g || a > ora);
+      if (f) testo = "Chiuso adesso. Apre " + (g ? (g === 1 ? "domani" : nomi[(oggi + g) % 7]) + " " : "") + detta(f[0]);
+    }
+    adesso.textContent = testo; adesso.classList.toggle("si", !!ora_ && !festa); adesso.hidden = !testo;
+    d.querySelectorAll("[data-giorni]").forEach(x => x.classList.toggle("oggi", x.dataset.giorni.split(",").includes(String(oggi))));
+  }
+})();
+</script><script>(() => {
+  const d = document, tutto = d.documentElement, calmo = matchMedia("(prefers-reduced-motion:reduce)").matches, uno = id => d.getElementById(id);
+  const passi = [];
+  let chiesto = false;
+  const giro = () => { chiesto = false; passi.forEach(f => f()); };
+  addEventListener("scroll", () => { if (!chiesto) { chiesto = true; requestAnimationFrame(giro); } }, { passive: true });
+
+  // La fotografia si ritira e il nome resta sulla carta: dove il bordo lo attraversa, le lettere cambiano colore.
+  const apre = d.querySelector(".apre"), hero = apre && apre.querySelector(".hero"), testo = hero && hero.querySelector(".hero-testo");
+  if (testo && !calmo) {
+    const righe = [...testo.children];
+    let giu = 0;
+    const passo = () => {
+      const corsa = apre.offsetHeight - hero.offsetHeight, q = corsa > 0 ? Math.min(1, Math.max(0, scrollY / corsa)) : 0;
+      hero.style.setProperty("--q", q.toFixed(4));
+      hero.classList.toggle("ritira", q > 0);
+      if (q > 0) {
+        const bordo = hero.getBoundingClientRect().bottom - giu * q;
+        righe.forEach(r => r.style.setProperty("--t", (bordo - r.getBoundingClientRect().top).toFixed(1) + "px"));
+      }
+    };
+    const misura = () => {
+      const h = hero.getBoundingClientRect(), alto = Math.min(...righe.map(r => r.getBoundingClientRect().top + parseFloat(getComputedStyle(r).paddingTop)));
+      giu = Math.max(0, Math.min(h.bottom - alto + 22, h.height - Math.min(230, h.height * .34)));
+      hero.style.setProperty("--giu", giu.toFixed(0) + "px");
+      passo();
+    };
+    passi.push(passo);
+    addEventListener("resize", misura);
+    testo.addEventListener("animationend", misura);
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(misura);
+    misura();
+  }
+
+  // Sul telefono il servizio che si sta leggendo è acceso, gli altri aspettano.
+  const elenco = d.querySelector(".riflette.a-righe .elenco");
+  if (elenco && !calmo) {
+    const righe = [...elenco.children], stretto = matchMedia("(max-width:999px)");
+    passi.push(() => {
+      const r = elenco.getBoundingClientRect(), mezzo = innerHeight * .46, dentro = stretto.matches && r.top < mezzo && r.bottom > mezzo;
+      elenco.classList.toggle("acceso", dentro);
+      if (dentro) righe.forEach(x => { const b = x.getBoundingClientRect(); x.classList.toggle("qui", b.top <= mezzo && b.bottom > mezzo); });
+    });
+  }
+
+  // Le pagine, a lettere grandi.
+  const apri = d.querySelector(".apri");
+  const menu = su => {
+    tutto.classList.toggle("menu", su);
+    apri.setAttribute("aria-expanded", String(su));
+    apri.setAttribute("aria-label", su ? "Chiudi le pagine" : "Apri le pagine");
+  };
+  if (apri) {
+    apri.onclick = () => menu(!tutto.classList.contains("menu"));
+    addEventListener("pageshow", () => menu(false));
+  }
+
+  // La chat: «Prenota» comincia la prenotazione, una domanda si manda da sola.
+  const fab = uno("chatFab"), pannello = uno("chatPanel");
+  if (fab && pannello) {
+    const chiudi = uno("chatClose"), scrivi = uno("chatInput"), largo = matchMedia("(min-width:1000px) and (pointer:fine)");
+    const aperta = () => pannello.classList.contains("open");
+    d.addEventListener("click", ev => {
+      const t = ev.target.closest && ev.target.closest(".meg-prenota,[data-chiedi],.chat-velo");
+      if (!t || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      if (t.classList.contains("chat-velo")) { chiudi.click(); return; }
+      ev.preventDefault();
+      menu(false);
+      if (!aperta()) fab.click();
+      if (t.dataset.chiedi === undefined) { const b = pannello.querySelector(".chat-quick button"); if (b) b.click(); }
+      else if (t.dataset.chiedi) { scrivi.value = t.dataset.chiedi; uno("chatSend").click(); }
+      else scrivi.focus();
+    });
+    fab.addEventListener("click", () => { menu(false); if (aperta() && largo.matches) scrivi.focus(); });
+    // Sul telefono la tastiera sposta la pagina sotto la chat: quando è scesa si torna dove si era, se nel frattempo nessuno ha scorso.
+    let era = false, dove = 0, scorso = false;
+    const torna = volte => {
+      if (aperta() || scorso || Math.abs(scrollY - dove) < 2) return;
+      if (volte && window.visualViewport && visualViewport.height < innerHeight - 90) { setTimeout(torna, 250, volte - 1); return; }
+      tutto.style.scrollBehavior = "auto";
+      scrollTo(0, dove);
+      tutto.style.scrollBehavior = "";
+    };
+    addEventListener("touchmove", () => { scorso = true; }, { passive: true });
+    new MutationObserver(() => {
+      if (aperta() === era) return;
+      era = !era;
+      if (era) dove = scrollY;
+      else tutto.classList.remove("scrive");
+      if (!era && !largo.matches) { scorso = false; scrivi.blur(); setTimeout(torna, 600, 8); }
+    }).observe(pannello, { attributes: true, attributeFilter: ["class"] });
+    if (window.visualViewport) {
+      const v = visualViewport, detto = uno("chatBody");
+      let alta = v.height, lato = innerWidth;
+      // Salita la tastiera, Safari dà per libero anche lo spazio sotto la sua barretta, che invece copre il campo dove si scrive:
+      // finché la tastiera è su vale la misura più piccola.
+      const posto = () => {
+        const su = v.height < innerHeight - 90, vista = su && lato === innerWidth ? Math.min(alta, v.height) : v.height;
+        tutto.classList.toggle("scrive", su && aperta());
+        pannello.style.setProperty("--tastiera", Math.max(0, innerHeight - vista - v.offsetTop).toFixed(0) + "px");
+        pannello.style.setProperty("--vista", vista.toFixed(0) + "px");
+        // Resta in vista l’ultima battuta: è la domanda a cui si sta rispondendo.
+        if (detto && aperta() && vista < alta) detto.scrollTop = detto.scrollHeight;
+        alta = vista;
+        lato = innerWidth;
+      };
+      v.addEventListener("resize", posto);
+      v.addEventListener("scroll", posto);
+      posto();
+    }
+    d.addEventListener("keydown", ev => { if (ev.key === "Escape" && aperta()) { chiudi.click(); fab.focus(); } });
+  }
+  d.addEventListener("keydown", ev => { if (ev.key === "Escape" && tutto.classList.contains("menu")) { menu(false); apri.focus(); } });
+  addEventListener("load", giro);
+  giro();
 })();
 </script>
-<script src="/meg/esempio.js"></script></body></html>
+<script id="meg-prova" type="application/json">{"nome": "Trattoria Bella", "voci": [["In due", "Two of us", "Zu zweit"], ["In quattro", "Four of us", "Zu viert"]], "giorni": "vs", "ore": ["19:30", "20:30", "21:00"], "servizi": ["Antipasti della casa: da 12 €", "Primi piatti: da 14 €", "Secondi e griglia: da 18 €", "Pizza: da 9 €", "Dolci artigianali: da 6 €", "Menu pranzo: 15 €"], "dove": "Piazza San Fedele, Como", "orari": "Martedì-domenica 12:00-14:30 e 19:00-22:30, Lunedì chiuso", "come": "tavolo"}</script><script defer="" src="/meg/esempi.js"></script></body></html>

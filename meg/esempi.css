@@ -1,0 +1,44 @@
+/* Le pagine d'esempio (28/12/2026). La capsula e il pannello sono quelli delle bozze che partono per i negozi (osprod/pagine_mail.py): li
+   ricopia strumenti/css_esempi.py. Sotto, quello che c'è solo qui: la finestrella dei recapiti finti e l'agenda della prova. */
+#meg-alto,#meg-basso,#meg-alto *,#meg-basso *{all:revert;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#meg-alto{position:fixed;z-index:70;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 6px 6px 20px;border-radius:980px;
+background:rgba(22,22,24,.82);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);color:#f5f5f7;clip-path:inset(0 0 0 0 round 980px);transition:clip-path .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#meg-alto span{display:block;min-width:0;font-size:12.5px;line-height:1.3;color:#c7c7cc;transition:opacity .3s}#meg-alto span b{display:block;font-size:15px;font-weight:600;color:#fff;letter-spacing:-.01em}
+#meg-alto a{flex:none;width:112px;padding:13px 0;border-radius:980px;background:#0071e3;color:#fff;font-size:15px;line-height:18px;font-weight:600;text-align:center;text-decoration:none}
+#meg-alto.stretta{clip-path:inset(0 0 0 calc(100% - 124px) round 980px)}#meg-alto.stretta span{opacity:0}
+.meg-in-fondo #meg-alto{transform:translateY(-140%);opacity:0;pointer-events:none}
+body>nav,header>.marca{transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.2,1)}.meg-in-fondo body>nav,.meg-in-fondo header>.marca{opacity:0!important;pointer-events:none!important}
+@media(max-width:999px){.meg-in-fondo body>nav.sito{transform:translateY(160%)!important}}
+#meg-basso{position:relative;z-index:62;display:block;padding:120px 24px calc(96px + env(safe-area-inset-bottom));background:#000;color:#f5f5f7}
+#meg-basso>div{max-width:1040px;margin:0 auto}
+#meg-basso small{display:block;margin:0 0 18px;font-size:17px;font-weight:600;color:#a1a1a6}
+#meg-basso h2{margin:0;font-size:clamp(52px,14.5vw,112px);line-height:1;letter-spacing:-.045em;font-weight:700;color:#fff}
+#meg-basso .detto{max-width:36ch;margin:24px 0 0;text-wrap:pretty;font-size:21px;line-height:1.42;letter-spacing:-.012em;color:#d2d2d7}
+#meg-basso a.si{display:block;max-width:420px;margin:40px 0 0;padding:19px 0;border-radius:980px;background:#0071e3;color:#fff;font-size:19px;line-height:22px;font-weight:600;text-align:center;text-decoration:none}
+#meg-basso a.no{display:inline-block;margin:18px 0 0;padding:13px 0;font-size:15px;line-height:18px;color:#a1a1a6;text-decoration:underline;text-underline-offset:3px}
+#meg-alto a:active,#meg-basso a.si:active{transform:scale(.97)}#meg-alto a:focus-visible,#meg-basso a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:1000px){#meg-alto{top:auto;bottom:22px;left:50%;right:auto;gap:26px;padding:7px 7px 7px 26px;transform:translateX(-50%)}#meg-alto.stretta{clip-path:inset(0 0 0 0 round 980px)}#meg-alto.stretta span{opacity:1}
+#meg-alto span,#meg-alto span b{display:inline;font-size:15px}#meg-alto span b::after{content:". "}.meg-in-fondo #meg-alto{transform:translate(-50%,180%)}
+body.viva .hero-testo{padding-bottom:108px}#meg-basso{padding:190px 40px 150px}#meg-basso a.si{width:300px}}
+@media(prefers-reduced-motion:reduce){#meg-alto,#meg-alto span{transition:none}}
+@media(prefers-reduced-transparency:reduce){#meg-alto{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none}}
+#meg-alto span i{font-style:normal}#meg-alto a{width:auto;padding-left:20px;padding-right:20px}
+@media(max-width:999px){#meg-alto.stretta{clip-path:inset(0 0 0 calc(100% - var(--meg-largo,136px)) round 980px)}}
+@media(max-width:999px){#meg-festa~#meg-alto{margin-top:calc(var(--sporge,0px)*1.36)}}
+#meg-basso a.altra{display:block;max-width:420px;margin:12px 0 0;padding:18px 0;border-radius:980px;box-shadow:inset 0 0 0 1.5px #48484a;color:#fff;font-size:17px;line-height:22px;font-weight:600;text-align:center;text-decoration:none}
+#meg-basso a.altra:active{transform:scale(.97)}
+#meg-finto,#meg-finto *{all:revert;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+#meg-finto{position:fixed;inset:auto 10px calc(10px + env(safe-area-inset-bottom));width:auto;max-width:none;margin:0;padding:32px 24px 14px;border:0;border-radius:36px;background:#fff;color:#1d1d1f;text-align:left}
+#meg-finto:not([open]){display:none}
+#meg-finto::backdrop{background:rgba(0,0,0,.52)}
+#meg-finto p{margin:12px 0 0;font-size:17px;line-height:1.42;color:#6e6e73}#meg-finto .che{margin:0;font-size:28px;line-height:1.12;letter-spacing:-.025em;font-weight:700;color:#1d1d1f;text-wrap:balance}
+#meg-finto .si{display:block;margin:26px 0 0;padding:17px 0;border-radius:980px;background:#0071e3;color:#fff;font-size:18px;line-height:22px;font-weight:600;text-align:center;text-decoration:none}
+#meg-finto .no{display:block;width:100%;margin:4px 0 0;padding:15px 0;border:0;background:none;color:#0066cc;font-size:17px;line-height:22px;cursor:pointer}
+#meg-finto .si:active{transform:scale(.97)}#meg-finto a:focus-visible,#meg-finto button:focus-visible{outline:3px solid #0071e3;outline-offset:3px;border-radius:980px}
+@media(prefers-reduced-motion:no-preference){#meg-finto[open]{animation:meg-su .45s cubic-bezier(.2,.9,.25,1)}@keyframes meg-su{from{transform:translateY(60%);opacity:0}}#meg-finto[open]::backdrop{animation:meg-buio .3s}@keyframes meg-buio{from{opacity:0}}}
+@media(min-width:700px){#meg-finto{inset:0;width:440px;height:max-content;margin:auto;padding:38px 36px 18px}}
+.chat-panel .chat-quick.scelte{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:92%}
+.chat-panel .chat-msg{white-space:pre-line}
+.meg-agenda{margin:10px 0 2px;padding:18px 20px 19px;border-radius:22px;background:var(--notte);color:#fff}
+.meg-agenda small,.meg-agenda span{display:block;font-size:15px;line-height:1.35;color:var(--piano-notte)}.meg-agenda b{display:block;margin:5px 0 3px;font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.meg-fine{margin:12px 2px 2px;font-size:15px;line-height:1.42;color:var(--piano)}
